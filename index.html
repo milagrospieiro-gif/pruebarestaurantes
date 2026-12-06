@@ -31,17 +31,23 @@
 
   <link
     rel="stylesheet"
-    href="styles.css?v=5"
+    href="styles.css?v=6"
   >
 </head>
-
 
 <body>
 
   <div class="background-glow"></div>
 
 
-  <main class="app-shell">
+  <!-- =====================================================
+       INICIO / LOGIN
+  ====================================================== -->
+
+  <main
+    id="loginView"
+    class="app-shell"
+  >
 
     <section class="hero">
 
@@ -85,6 +91,21 @@
   </main>
 
 
+  <!-- =====================================================
+       APLICACIÓN INTERNA
+  ====================================================== -->
+
+  <div
+    id="roleApp"
+    class="role-app"
+    hidden
+  ></div>
+
+
+  <!-- =====================================================
+       MODAL
+  ====================================================== -->
+
   <div
     id="modalOverlay"
     class="modal-overlay"
@@ -114,7 +135,17 @@
   </div>
 
 
-  <script src="app.js?v=5"></script>
+  <!-- =====================================================
+       TOAST
+  ====================================================== -->
+
+  <div
+    id="toast"
+    class="toast"
+  ></div>
+
+
+  <script src="app.js?v=6"></script>
 
 </body>
 
