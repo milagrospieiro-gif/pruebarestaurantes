@@ -783,15 +783,6 @@ function showProfileSuccess(
       "click",
       () => {
 
-        /*
-          Después vamos a
-          conectar acá:
-
-          MOZO
-          COCINA
-          ENCARGADO
-        */
-
         closeModal();
 
       }
