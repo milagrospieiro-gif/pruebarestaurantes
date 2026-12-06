@@ -91,7 +91,6 @@ body {
 ========================================= */
 
 .background-glow {
-
   position: fixed;
 
   z-index: 0;
@@ -122,10 +121,7 @@ body {
 }
 
 
-/* Oscurecimiento muy suave arriba */
-
 body::before {
-
   content: "";
 
   position: fixed;
@@ -168,7 +164,6 @@ select {
 
 
 .app-shell {
-
   position: relative;
 
   z-index: 1;
@@ -194,7 +189,6 @@ select {
 ========================================= */
 
 .hero {
-
   text-align: center;
 
   margin-bottom: 56px;
@@ -208,7 +202,6 @@ select {
 
 
 .brand-mark {
-
   width: 64px;
   height: 64px;
 
@@ -235,12 +228,14 @@ select {
     rgba(255, 244, 223, 0.12);
 
   font-family:
-    "Cormorant Garamond",
-    Georgia,
+    "Bodoni Moda",
+    "Times New Roman",
     serif;
 
-  font-size: 35px;
-  font-weight: 700;
+  font-size: 38px;
+  font-weight: 500;
+
+  line-height: 1;
 
   box-shadow:
     0 18px 40px rgba(0, 0, 0, 0.40),
@@ -249,8 +244,11 @@ select {
 
 
 .eyebrow {
-
   color: #d8b9a8;
+
+  font-family:
+    "Manrope",
+    sans-serif;
 
   font-size: 11px;
 
@@ -263,34 +261,36 @@ select {
 
 
 .hero h1 {
-
   color: var(--cream);
 
   font-family:
-    "Cormorant Garamond",
-    Georgia,
+    "Bodoni Moda",
+    "Times New Roman",
     serif;
 
   font-size:
     clamp(
-      44px,
-      6vw,
-      66px
+      46px,
+      6.5vw,
+      72px
     );
 
-  font-weight: 600;
+  font-weight: 500;
 
-  line-height: 0.98;
+  line-height: 0.95;
 
-  letter-spacing: -0.035em;
+  letter-spacing: -0.055em;
 }
 
 
 .subtitle {
-
   margin-top: 17px;
 
   color: var(--text-muted);
+
+  font-family:
+    "Manrope",
+    sans-serif;
 
   font-size: 16px;
 
@@ -303,7 +303,6 @@ select {
 ========================================= */
 
 .profiles-grid {
-
   width: min(900px, 100%);
 
   margin: 0 auto;
@@ -321,7 +320,6 @@ select {
 
 
 .profile-card {
-
   position: relative;
 
   min-height: 235px;
@@ -386,7 +384,6 @@ select {
 
 
 .profile-card:hover {
-
   transform:
     translateY(-7px);
 
@@ -406,7 +403,6 @@ select {
 
 
 .profile-card:active {
-
   transform:
     translateY(-2px)
     scale(0.985);
@@ -414,7 +410,6 @@ select {
 
 
 .profile-icon {
-
   width: 61px;
   height: 61px;
 
@@ -435,7 +430,6 @@ select {
 
 
 .profile-icon svg {
-
   width: 31px;
   height: 31px;
 
@@ -444,12 +438,15 @@ select {
 
 
 .profile-name {
-
   display: block;
 
   margin-bottom: 5px;
 
   color: var(--cream);
+
+  font-family:
+    "Manrope",
+    sans-serif;
 
   font-size: 23px;
 
@@ -460,8 +457,11 @@ select {
 
 
 .profile-role {
-
   color: #baa89b;
+
+  font-family:
+    "Manrope",
+    sans-serif;
 
   font-size: 13px;
 
@@ -472,7 +472,6 @@ select {
 
 
 .profile-arrow {
-
   position: absolute;
 
   right: 25px;
@@ -501,7 +500,6 @@ select {
 
 .profile-card:hover
 .profile-arrow {
-
   transform:
     translateX(2px);
 
@@ -515,7 +513,6 @@ select {
 ========================================= */
 
 .app-footer {
-
   margin-top: auto;
 
   padding-top: 66px;
@@ -525,7 +522,6 @@ select {
 
 
 .admin-link {
-
   padding: 13px 18px;
 
   border-radius: 14px;
@@ -533,6 +529,10 @@ select {
   color: #a69082;
 
   background: transparent;
+
+  font-family:
+    "Manrope",
+    sans-serif;
 
   font-size: 13px;
 
@@ -545,7 +545,6 @@ select {
 
 
 .admin-link:hover {
-
   color: var(--cream);
 
   background:
@@ -558,7 +557,6 @@ select {
 ========================================= */
 
 .modal-overlay {
-
   position: fixed;
 
   inset: 0;
@@ -589,7 +587,6 @@ select {
 
 
 .modal-overlay.active {
-
   opacity: 1;
 
   visibility: visible;
@@ -597,7 +594,6 @@ select {
 
 
 .modal-card {
-
   position: relative;
 
   width:
@@ -652,7 +648,6 @@ select {
 
 .modal-overlay.active
 .modal-card {
-
   transform:
     translateY(0)
     scale(1);
@@ -660,7 +655,6 @@ select {
 
 
 .modal-card.admin-modal {
-
   width:
     min(
       900px,
@@ -670,7 +664,6 @@ select {
 
 
 .modal-close {
-
   position: absolute;
 
   top: 18px;
@@ -700,7 +693,6 @@ select {
 
 
 .modal-close:hover {
-
   transform:
     scale(1.05);
 
@@ -710,7 +702,6 @@ select {
 
 
 .modal-icon {
-
   width: 62px;
   height: 62px;
 
@@ -733,7 +724,6 @@ select {
 
 
 .modal-icon svg {
-
   width: 31px;
   height: 31px;
 
@@ -742,29 +732,31 @@ select {
 
 
 .modal-title {
-
   color: var(--cream);
 
   font-family:
-    "Cormorant Garamond",
-    Georgia,
+    "Bodoni Moda",
+    "Times New Roman",
     serif;
 
-  font-size: 36px;
+  font-size: 38px;
 
-  font-weight: 600;
+  font-weight: 500;
 
   line-height: 1;
 
-  letter-spacing: -0.025em;
+  letter-spacing: -0.045em;
 }
 
 
 .modal-description {
-
   margin-top: 10px;
 
   color: var(--text-muted);
+
+  font-family:
+    "Manrope",
+    sans-serif;
 
   font-size: 14px;
 
@@ -777,19 +769,21 @@ select {
 ========================================= */
 
 .form-group {
-
   margin-top: 26px;
 }
 
 
 .form-group label,
 .field label {
-
   display: block;
 
   margin-bottom: 8px;
 
   color: #d4c1b3;
+
+  font-family:
+    "Manrope",
+    sans-serif;
 
   font-size: 12px;
 
@@ -798,7 +792,6 @@ select {
 
 
 .form-control {
-
   width: 100%;
 
   min-height: 52px;
@@ -820,6 +813,10 @@ select {
   background:
     rgba(255, 255, 255, 0.055);
 
+  font-family:
+    "Manrope",
+    sans-serif;
+
   font-weight: 500;
 
   transition:
@@ -830,13 +827,11 @@ select {
 
 
 .form-control::placeholder {
-
   color: #806e64;
 }
 
 
 .form-control:focus {
-
   background:
     rgba(255, 255, 255, 0.085);
 
@@ -853,7 +848,6 @@ select {
 
 
 .primary-button {
-
   width: 100%;
 
   min-height: 52px;
@@ -871,6 +865,10 @@ select {
       #510000
     );
 
+  font-family:
+    "Manrope",
+    sans-serif;
+
   font-weight: 600;
 
   box-shadow:
@@ -885,7 +883,6 @@ select {
 
 
 .primary-button:hover {
-
   transform:
     translateY(-2px);
 
@@ -903,14 +900,12 @@ select {
 
 
 .primary-button:active {
-
   transform:
     scale(0.985);
 }
 
 
 .secondary-button {
-
   min-height: 45px;
 
   padding:
@@ -924,6 +919,10 @@ select {
   background:
     rgba(255, 244, 223, 0.08);
 
+  font-family:
+    "Manrope",
+    sans-serif;
+
   font-weight: 600;
 
   transition:
@@ -934,14 +933,12 @@ select {
 
 
 .secondary-button:hover {
-
   background:
     rgba(255, 244, 223, 0.13);
 }
 
 
 .danger-button {
-
   min-height: 42px;
 
   padding:
@@ -955,17 +952,24 @@ select {
   background:
     rgba(160, 0, 0, 0.16);
 
+  font-family:
+    "Manrope",
+    sans-serif;
+
   font-weight: 600;
 }
 
 
 .error-message {
-
   min-height: 20px;
 
   margin-top: 11px;
 
   color: #ff9999;
+
+  font-family:
+    "Manrope",
+    sans-serif;
 
   font-size: 12px;
 
@@ -978,7 +982,6 @@ select {
 ========================================= */
 
 .admin-header {
-
   padding-right: 45px;
 
   margin-bottom: 26px;
@@ -986,7 +989,6 @@ select {
 
 
 .admin-title-row {
-
   display: flex;
 
   justify-content: space-between;
@@ -999,25 +1001,29 @@ select {
 
 
 .admin-title-row h2 {
-
   color: var(--cream);
 
   font-family:
-    "Cormorant Garamond",
-    Georgia,
+    "Bodoni Moda",
+    "Times New Roman",
     serif;
 
-  font-size: 38px;
+  font-size: 40px;
 
-  font-weight: 600;
+  font-weight: 500;
 
-  letter-spacing: -0.025em;
+  line-height: 1;
+
+  letter-spacing: -0.045em;
 }
 
 
 .admin-subtitle {
-
   color: var(--text-muted);
+
+  font-family:
+    "Manrope",
+    sans-serif;
 
   font-size: 14px;
 
@@ -1026,7 +1032,6 @@ select {
 
 
 .admin-list {
-
   display: flex;
 
   flex-direction: column;
@@ -1038,7 +1043,6 @@ select {
 
 
 .admin-profile {
-
   padding: 20px;
 
   border-radius: 21px;
@@ -1053,7 +1057,6 @@ select {
 
 
 .admin-profile-header {
-
   display: flex;
 
   justify-content: space-between;
@@ -1066,8 +1069,11 @@ select {
 
 
 .admin-profile-name {
-
   color: var(--cream);
+
+  font-family:
+    "Manrope",
+    sans-serif;
 
   font-size: 15px;
 
@@ -1076,7 +1082,6 @@ select {
 
 
 .admin-fields {
-
   display: grid;
 
   grid-template-columns:
@@ -1090,7 +1095,6 @@ select {
 
 .field input,
 .field select {
-
   width: 100%;
 
   min-height: 45px;
@@ -1112,12 +1116,15 @@ select {
 
   color: var(--cream);
 
+  font-family:
+    "Manrope",
+    sans-serif;
+
   font-weight: 500;
 }
 
 
 .field select option {
-
   color: var(--cream);
 
   background: #220000;
@@ -1126,7 +1133,6 @@ select {
 
 .field input:focus,
 .field select:focus {
-
   border-color:
     rgba(255, 244, 223, 0.27);
 
@@ -1140,7 +1146,6 @@ select {
 
 
 .admin-actions {
-
   display: flex;
 
   justify-content: space-between;
@@ -1153,8 +1158,11 @@ select {
 
 
 .save-status {
-
   color: #a8cb9d;
+
+  font-family:
+    "Manrope",
+    sans-serif;
 
   font-size: 12px;
 
@@ -1167,7 +1175,6 @@ select {
 ========================================= */
 
 .success-icon {
-
   width: 66px;
   height: 66px;
 
@@ -1188,7 +1195,6 @@ select {
 
 
 .success-role {
-
   display: inline-flex;
 
   margin-top: 17px;
@@ -1203,6 +1209,10 @@ select {
 
   background:
     rgba(255, 244, 223, 0.07);
+
+  font-family:
+    "Manrope",
+    sans-serif;
 
   font-size: 12px;
 
@@ -1219,23 +1229,19 @@ select {
 @keyframes profileEnter {
 
   from {
-
     opacity: 0;
 
     transform:
       translateY(55px)
       scale(0.965);
-
   }
 
   to {
-
     opacity: 1;
 
     transform:
       translateY(0)
       scale(1);
-
   }
 
 }
@@ -1244,21 +1250,17 @@ select {
 @keyframes heroFade {
 
   from {
-
     opacity: 0;
 
     transform:
       translateY(15px);
-
   }
 
   to {
-
     opacity: 1;
 
     transform:
       translateY(0);
-
   }
 
 }
@@ -1272,7 +1274,6 @@ select {
 (max-width: 720px) {
 
   .background-glow {
-
     width: 220vw;
 
     bottom: -34vh;
@@ -1280,7 +1281,6 @@ select {
 
 
   .app-shell {
-
     padding:
       42px
       18px
@@ -1289,31 +1289,27 @@ select {
 
 
   .hero {
-
     margin-bottom: 38px;
   }
 
 
   .hero h1 {
-
     font-size:
       clamp(
         42px,
         13vw,
-        56px
+        58px
       );
   }
 
 
   .profiles-grid {
-
     grid-template-columns:
       1fr;
   }
 
 
   .profile-card {
-
     min-height: 155px;
 
     padding: 22px;
@@ -1321,7 +1317,6 @@ select {
 
 
   .profile-icon {
-
     width: 52px;
     height: 52px;
 
@@ -1332,7 +1327,6 @@ select {
 
 
   .modal-card {
-
     padding:
       30px
       22px
@@ -1341,14 +1335,12 @@ select {
 
 
   .admin-fields {
-
     grid-template-columns:
       1fr;
   }
 
 
   .admin-actions {
-
     flex-direction:
       column;
 
@@ -1358,19 +1350,16 @@ select {
 
 
   .secondary-button {
-
     width: 100%;
   }
 
 
   .admin-actions > div {
-
     width: 100%;
   }
 
 
   #saveProfiles {
-
     width: 100% !important;
 
     margin:
