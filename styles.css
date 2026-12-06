@@ -1,25 +1,28 @@
 :root {
   --wine: #550000;
-  --wine-dark: #3d0000;
-  --dark: #170000;
+  --wine-light: #7a0b0b;
+  --wine-dark: #2b0000;
 
-  --cream: #fff8eb;
-  --cream-soft: #f5ead8;
+  --dark: #170000;
+  --dark-deep: #0d0000;
+
+  --cream: #fff4df;
+  --cream-soft: #e8dbc8;
 
   --white: #ffffff;
 
-  --text: #170000;
-  --text-muted: #766767;
+  --text: #fff4df;
+  --text-muted: #c8b8aa;
 
-  --border: rgba(85, 0, 0, 0.10);
+  --border: rgba(255, 244, 223, 0.10);
 
   --shadow:
-    0 20px 50px rgba(40, 0, 0, 0.10),
-    0 5px 15px rgba(40, 0, 0, 0.05);
+    0 22px 55px rgba(0, 0, 0, 0.35),
+    0 5px 18px rgba(0, 0, 0, 0.25);
 
   --shadow-hover:
-    0 26px 65px rgba(40, 0, 0, 0.15),
-    0 8px 22px rgba(40, 0, 0, 0.08);
+    0 30px 75px rgba(0, 0, 0, 0.45),
+    0 10px 28px rgba(0, 0, 0, 0.30);
 
   --radius-xl: 32px;
   --radius-lg: 24px;
@@ -54,16 +57,21 @@ body {
 
   background:
     radial-gradient(
-      circle at 20% 10%,
-      rgba(85, 0, 0, 0.08),
-      transparent 32%
+      circle at 50% 120%,
+      rgba(122, 11, 11, 0.88) 0%,
+      rgba(85, 0, 0, 0.52) 28%,
+      rgba(23, 0, 0, 0.22) 58%,
+      transparent 76%
     ),
-    radial-gradient(
-      circle at 90% 90%,
-      rgba(85, 0, 0, 0.06),
-      transparent 35%
-    ),
-    #fffaf2;
+    linear-gradient(
+      180deg,
+      #0d0000 0%,
+      #140000 35%,
+      #170000 62%,
+      #220000 100%
+    );
+
+  background-attachment: fixed;
 }
 
 
@@ -84,6 +92,10 @@ select {
   cursor: pointer;
 }
 
+
+/* =========================
+   ESTRUCTURA GENERAL
+========================= */
 
 .app-shell {
   min-height: 100vh;
@@ -131,9 +143,13 @@ select {
   background:
     linear-gradient(
       145deg,
-      #6f0909,
-      var(--wine)
+      #7a0b0b,
+      #4b0000
     );
+
+  border:
+    1px solid
+    rgba(255, 244, 223, 0.10);
 
   font-family:
     "Cormorant Garamond",
@@ -144,12 +160,13 @@ select {
   font-weight: 700;
 
   box-shadow:
-    0 15px 30px rgba(85, 0, 0, 0.18);
+    0 18px 38px rgba(0, 0, 0, 0.35),
+    0 0 30px rgba(85, 0, 0, 0.18);
 }
 
 
 .eyebrow {
-  color: var(--wine);
+  color: #d9b8a7;
 
   font-family:
     "Manrope",
@@ -182,6 +199,8 @@ select {
   line-height: 0.98;
 
   font-weight: 600;
+
+  color: var(--cream);
 }
 
 
@@ -239,24 +258,29 @@ select {
 
   border:
     1px solid
-    rgba(85, 0, 0, 0.08);
+    rgba(255, 244, 223, 0.09);
 
   border-radius: var(--radius-lg);
 
   color: var(--text);
 
   background:
-    rgba(255, 255, 255, 0.72);
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.09),
+      rgba(255, 255, 255, 0.035)
+    );
 
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
 
   box-shadow: var(--shadow);
 
   transition:
     transform 180ms ease,
     box-shadow 180ms ease,
-    border-color 180ms ease;
+    border-color 180ms ease,
+    background 180ms ease;
 
   opacity: 0;
 
@@ -285,7 +309,14 @@ select {
   box-shadow: var(--shadow-hover);
 
   border-color:
-    rgba(85, 0, 0, 0.16);
+    rgba(255, 244, 223, 0.16);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.12),
+      rgba(255, 255, 255, 0.05)
+    );
 }
 
 
@@ -305,10 +336,14 @@ select {
 
   border-radius: 18px;
 
-  color: var(--wine);
+  color: #f0d9c6;
 
   background:
-    rgba(85, 0, 0, 0.07);
+    rgba(255, 244, 223, 0.08);
+
+  border:
+    1px solid
+    rgba(255, 244, 223, 0.07);
 }
 
 
@@ -333,11 +368,13 @@ select {
   letter-spacing: -0.035em;
 
   margin-bottom: 5px;
+
+  color: var(--cream);
 }
 
 
 .profile-role {
-  color: var(--text-muted);
+  color: #bfaea1;
 
   font-family:
     "Manrope",
@@ -346,8 +383,6 @@ select {
   font-size: 14px;
 
   font-weight: 500;
-
-  letter-spacing: 0;
 
   text-transform: capitalize;
 }
@@ -367,10 +402,10 @@ select {
 
   border-radius: 50%;
 
-  color: var(--wine);
+  color: #f0d9c6;
 
   background:
-    rgba(85, 0, 0, 0.06);
+    rgba(255, 244, 223, 0.07);
 
   font-size: 20px;
 }
@@ -394,7 +429,7 @@ select {
 
   border-radius: 14px;
 
-  color: #745f5f;
+  color: #a89184;
 
   background: transparent;
 
@@ -415,10 +450,10 @@ select {
 
 
 .admin-link:hover {
-  color: var(--wine);
+  color: var(--cream);
 
   background:
-    rgba(85, 0, 0, 0.05);
+    rgba(255, 244, 223, 0.06);
 }
 
 
@@ -441,10 +476,10 @@ select {
   padding: 22px;
 
   background:
-    rgba(23, 0, 0, 0.27);
+    rgba(6, 0, 0, 0.64);
 
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 
   opacity: 0;
 
@@ -479,16 +514,22 @@ select {
 
   border-radius: 30px;
 
+  color: var(--cream);
+
   background:
-    rgba(255, 252, 247, 0.97);
+    linear-gradient(
+      145deg,
+      rgba(47, 5, 5, 0.96),
+      rgba(22, 0, 0, 0.98)
+    );
 
   border:
     1px solid
-    rgba(255, 255, 255, 0.6);
+    rgba(255, 244, 223, 0.10);
 
   box-shadow:
     0 40px 100px
-    rgba(23, 0, 0, 0.25);
+    rgba(0, 0, 0, 0.55);
 
   transform:
     translateY(28px)
@@ -536,10 +577,10 @@ select {
 
   border-radius: 50%;
 
-  color: #655757;
+  color: #cdbdaf;
 
   background:
-    rgba(23, 0, 0, 0.06);
+    rgba(255, 244, 223, 0.07);
 
   font-size: 24px;
   line-height: 1;
@@ -552,7 +593,7 @@ select {
 
 .modal-close:hover {
   background:
-    rgba(23, 0, 0, 0.10);
+    rgba(255, 244, 223, 0.12);
 
   transform: scale(1.05);
 }
@@ -567,10 +608,14 @@ select {
 
   border-radius: 19px;
 
-  color: var(--wine);
+  color: #f0d9c6;
 
   background:
-    rgba(85, 0, 0, 0.07);
+    rgba(255, 244, 223, 0.08);
+
+  border:
+    1px solid
+    rgba(255, 244, 223, 0.07);
 
   margin-bottom: 22px;
 }
@@ -597,6 +642,8 @@ select {
   font-weight: 600;
 
   line-height: 1;
+
+  color: var(--cream);
 }
 
 
@@ -626,7 +673,7 @@ select {
 
   margin-bottom: 8px;
 
-  color: #503f3f;
+  color: #d5c4b6;
 
   font-size: 13px;
   font-weight: 700;
@@ -642,16 +689,16 @@ select {
 
   border:
     1px solid
-    rgba(85, 0, 0, 0.12);
+    rgba(255, 244, 223, 0.10);
 
   border-radius: 15px;
 
   outline: none;
 
-  color: var(--dark);
+  color: var(--cream);
 
   background:
-    rgba(255, 255, 255, 0.82);
+    rgba(255, 255, 255, 0.06);
 
   font-family:
     "Manrope",
@@ -666,15 +713,21 @@ select {
 }
 
 
+.form-control::placeholder {
+  color: #8d7b70;
+}
+
+
 .form-control:focus {
-  background: white;
+  background:
+    rgba(255, 255, 255, 0.09);
 
   border-color:
-    rgba(85, 0, 0, 0.45);
+    rgba(255, 244, 223, 0.28);
 
   box-shadow:
     0 0 0 4px
-    rgba(85, 0, 0, 0.07);
+    rgba(255, 244, 223, 0.05);
 }
 
 
@@ -692,8 +745,8 @@ select {
   background:
     linear-gradient(
       145deg,
-      #6c0707,
-      var(--wine)
+      #7a0b0b,
+      #550000
     );
 
   font-family:
@@ -706,20 +759,28 @@ select {
 
   box-shadow:
     0 12px 24px
-    rgba(85, 0, 0, 0.18);
+    rgba(0, 0, 0, 0.30);
 
   transition:
     transform 150ms ease,
-    box-shadow 150ms ease;
+    box-shadow 150ms ease,
+    background 150ms ease;
 }
 
 
 .primary-button:hover {
   transform: translateY(-2px);
 
+  background:
+    linear-gradient(
+      145deg,
+      #8a1111,
+      #620000
+    );
+
   box-shadow:
     0 16px 30px
-    rgba(85, 0, 0, 0.24);
+    rgba(0, 0, 0, 0.38);
 }
 
 
@@ -735,10 +796,10 @@ select {
 
   border-radius: 13px;
 
-  color: var(--wine);
+  color: var(--cream);
 
   background:
-    rgba(85, 0, 0, 0.07);
+    rgba(255, 244, 223, 0.08);
 
   font-family:
     "Manrope",
@@ -750,6 +811,12 @@ select {
 }
 
 
+.secondary-button:hover {
+  background:
+    rgba(255, 244, 223, 0.12);
+}
+
+
 .danger-button {
   min-height: 42px;
 
@@ -757,10 +824,10 @@ select {
 
   border-radius: 12px;
 
-  color: #9b1919;
+  color: #ff9b9b;
 
   background:
-    rgba(180, 0, 0, 0.07);
+    rgba(180, 0, 0, 0.12);
 
   font-family:
     "Manrope",
@@ -777,7 +844,7 @@ select {
 
   margin-top: 11px;
 
-  color: #b21f1f;
+  color: #ff9a9a;
 
   font-size: 13px;
 
@@ -819,6 +886,8 @@ select {
   font-weight: 600;
 
   letter-spacing: -0.025em;
+
+  color: var(--cream);
 }
 
 
@@ -846,11 +915,11 @@ select {
   border-radius: 21px;
 
   background:
-    rgba(255, 255, 255, 0.78);
+    rgba(255, 255, 255, 0.045);
 
   border:
     1px solid
-    rgba(85, 0, 0, 0.08);
+    rgba(255, 244, 223, 0.07);
 }
 
 
@@ -870,6 +939,8 @@ select {
   font-size: 16px;
 
   font-weight: 650;
+
+  color: var(--cream);
 }
 
 
@@ -895,15 +966,16 @@ select {
 
   border:
     1px solid
-    rgba(85, 0, 0, 0.10);
+    rgba(255, 244, 223, 0.09);
 
   outline: none;
 
   border-radius: 12px;
 
-  background: #fff;
+  background:
+    rgba(255, 255, 255, 0.06);
 
-  color: var(--dark);
+  color: var(--cream);
 
   font-family:
     "Manrope",
@@ -913,14 +985,21 @@ select {
 }
 
 
+.field select option {
+  background: #230000;
+
+  color: var(--cream);
+}
+
+
 .field input:focus,
 .field select:focus {
   border-color:
-    rgba(85, 0, 0, 0.45);
+    rgba(255, 244, 223, 0.28);
 
   box-shadow:
     0 0 0 3px
-    rgba(85, 0, 0, 0.06);
+    rgba(255, 244, 223, 0.04);
 }
 
 
@@ -938,7 +1017,7 @@ select {
 
 
 .save-status {
-  color: #61745b;
+  color: #9bc18f;
 
   font-size: 13px;
 
@@ -959,10 +1038,10 @@ select {
 
   border-radius: 50%;
 
-  color: #375a32;
+  color: #b7d7ae;
 
   background:
-    rgba(74, 126, 65, 0.12);
+    rgba(117, 161, 104, 0.12);
 
   font-size: 31px;
 
@@ -979,10 +1058,10 @@ select {
 
   border-radius: 999px;
 
-  color: var(--wine);
+  color: #f0d9c6;
 
   background:
-    rgba(85, 0, 0, 0.07);
+    rgba(255, 244, 223, 0.07);
 
   font-size: 13px;
 
