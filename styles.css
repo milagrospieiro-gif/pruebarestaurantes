@@ -1,28 +1,37 @@
 :root {
+
   --wine: #550000;
-  --wine-light: #7a0b0b;
-  --wine-dark: #2b0000;
+  --wine-light: #740707;
+  --wine-bright: #8b1010;
 
   --dark: #170000;
-  --dark-deep: #0d0000;
+  --black-wine: #090000;
 
   --cream: #fff4df;
-  --cream-soft: #e8dbc8;
-
-  --white: #ffffff;
+  --cream-soft: #e8d8c6;
 
   --text: #fff4df;
-  --text-muted: #c8b8aa;
+  --text-muted: #bca99b;
 
-  --border: rgba(255, 244, 223, 0.10);
+  --glass:
+    rgba(255, 255, 255, 0.055);
+
+  --glass-hover:
+    rgba(255, 255, 255, 0.085);
+
+  --border:
+    rgba(255, 244, 223, 0.09);
+
+  --border-hover:
+    rgba(255, 244, 223, 0.18);
 
   --shadow:
-    0 22px 55px rgba(0, 0, 0, 0.35),
-    0 5px 18px rgba(0, 0, 0, 0.25);
+    0 24px 60px rgba(0, 0, 0, 0.42),
+    0 6px 20px rgba(0, 0, 0, 0.26);
 
   --shadow-hover:
-    0 30px 75px rgba(0, 0, 0, 0.45),
-    0 10px 28px rgba(0, 0, 0, 0.30);
+    0 32px 80px rgba(0, 0, 0, 0.52),
+    0 12px 30px rgba(0, 0, 0, 0.30);
 
   --radius-xl: 32px;
   --radius-lg: 24px;
@@ -30,6 +39,10 @@
   --radius-sm: 14px;
 }
 
+
+/* =========================================
+   RESET
+========================================= */
 
 * {
   box-sizing: border-box;
@@ -40,11 +53,16 @@
 
 html {
   min-height: 100%;
+  background: #090000;
 }
 
 
 body {
+  position: relative;
+
   min-height: 100vh;
+
+  overflow-x: hidden;
 
   font-family:
     "Manrope",
@@ -56,24 +74,80 @@ body {
   color: var(--text);
 
   background:
-    radial-gradient(
-      circle at 50% 120%,
-      rgba(122, 11, 11, 0.88) 0%,
-      rgba(85, 0, 0, 0.52) 28%,
-      rgba(23, 0, 0, 0.22) 58%,
-      transparent 76%
-    ),
     linear-gradient(
       180deg,
-      #0d0000 0%,
-      #140000 35%,
-      #170000 62%,
-      #220000 100%
+      #070000 0%,
+      #0b0000 22%,
+      #110000 48%,
+      #180000 70%,
+      #260000 88%,
+      #360000 100%
     );
-
-  background-attachment: fixed;
 }
 
+
+/* =========================================
+   RESPLANDOR GRANATE DESDE ABAJO
+========================================= */
+
+.background-glow {
+
+  position: fixed;
+
+  z-index: 0;
+
+  pointer-events: none;
+
+  left: 50%;
+  bottom: -42vh;
+
+  transform: translateX(-50%);
+
+  width: 150vw;
+  height: 100vh;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(130, 0, 0, 0.88) 0%,
+      rgba(95, 0, 0, 0.70) 22%,
+      rgba(75, 0, 0, 0.46) 40%,
+      rgba(55, 0, 0, 0.22) 58%,
+      rgba(23, 0, 0, 0) 76%
+    );
+
+  filter: blur(10px);
+}
+
+
+/* Oscurecimiento muy suave arriba */
+
+body::before {
+
+  content: "";
+
+  position: fixed;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 0;
+
+  background:
+    radial-gradient(
+      circle at 50% -10%,
+      rgba(0, 0, 0, 0.55),
+      transparent 48%
+    );
+}
+
+
+/* =========================================
+   GENERAL
+========================================= */
 
 button,
 input,
@@ -93,11 +167,12 @@ select {
 }
 
 
-/* =========================
-   ESTRUCTURA GENERAL
-========================= */
-
 .app-shell {
+
+  position: relative;
+
+  z-index: 1;
+
   min-height: 100vh;
 
   display: flex;
@@ -114,27 +189,35 @@ select {
 }
 
 
-/* =========================
+/* =========================================
    CABECERA
-========================= */
+========================================= */
 
 .hero {
+
   text-align: center;
 
-  margin-bottom: 55px;
+  margin-bottom: 56px;
 
-  animation: heroFade 600ms ease both;
+  animation:
+    heroFade
+    650ms
+    ease
+    both;
 }
 
 
 .brand-mark {
+
   width: 64px;
   height: 64px;
 
   display: grid;
   place-items: center;
 
-  margin: 0 auto 22px;
+  margin:
+    0 auto
+    23px;
 
   border-radius: 20px;
 
@@ -143,45 +226,46 @@ select {
   background:
     linear-gradient(
       145deg,
-      #7a0b0b,
-      #4b0000
+      #771010,
+      #450000
     );
 
   border:
     1px solid
-    rgba(255, 244, 223, 0.10);
+    rgba(255, 244, 223, 0.12);
 
   font-family:
     "Cormorant Garamond",
     Georgia,
     serif;
 
-  font-size: 34px;
+  font-size: 35px;
   font-weight: 700;
 
   box-shadow:
-    0 18px 38px rgba(0, 0, 0, 0.35),
-    0 0 30px rgba(85, 0, 0, 0.18);
+    0 18px 40px rgba(0, 0, 0, 0.40),
+    0 8px 28px rgba(85, 0, 0, 0.22);
 }
 
 
 .eyebrow {
-  color: #d9b8a7;
 
-  font-family:
-    "Manrope",
-    sans-serif;
+  color: #d8b9a8;
 
   font-size: 11px;
+
   font-weight: 700;
 
   letter-spacing: 0.24em;
 
-  margin-bottom: 11px;
+  margin-bottom: 12px;
 }
 
 
 .hero h1 {
+
+  color: var(--cream);
+
   font-family:
     "Cormorant Garamond",
     Georgia,
@@ -189,43 +273,37 @@ select {
 
   font-size:
     clamp(
-      42px,
+      44px,
       6vw,
-      64px
+      66px
     );
-
-  letter-spacing: -0.035em;
-
-  line-height: 0.98;
 
   font-weight: 600;
 
-  color: var(--cream);
+  line-height: 0.98;
+
+  letter-spacing: -0.035em;
 }
 
 
 .subtitle {
-  margin-top: 15px;
+
+  margin-top: 17px;
 
   color: var(--text-muted);
 
-  font-family:
-    "Manrope",
-    sans-serif;
-
-  font-size: 17px;
+  font-size: 16px;
 
   font-weight: 400;
-
-  letter-spacing: -0.01em;
 }
 
 
-/* =========================
+/* =========================================
    PERFILES
-========================= */
+========================================= */
 
 .profiles-grid {
+
   width: min(900px, 100%);
 
   margin: 0 auto;
@@ -243,6 +321,7 @@ select {
 
 
 .profile-card {
+
   position: relative;
 
   min-height: 235px;
@@ -256,19 +335,20 @@ select {
 
   text-align: left;
 
+  color: var(--cream);
+
   border:
     1px solid
-    rgba(255, 244, 223, 0.09);
+    var(--border);
 
-  border-radius: var(--radius-lg);
-
-  color: var(--text);
+  border-radius:
+    var(--radius-lg);
 
   background:
     linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.09),
-      rgba(255, 255, 255, 0.035)
+      rgba(255, 255, 255, 0.075),
+      rgba(255, 255, 255, 0.025)
     );
 
   backdrop-filter: blur(24px);
@@ -276,17 +356,17 @@ select {
 
   box-shadow: var(--shadow);
 
+  opacity: 0;
+
   transition:
     transform 180ms ease,
-    box-shadow 180ms ease,
     border-color 180ms ease,
-    background 180ms ease;
-
-  opacity: 0;
+    background 180ms ease,
+    box-shadow 180ms ease;
 
   animation:
     profileEnter
-    620ms
+    650ms
     cubic-bezier(
       0.22,
       0.9,
@@ -299,28 +379,34 @@ select {
     calc(
       var(--delay)
       * 120ms
+      +
+      80ms
     );
 }
 
 
 .profile-card:hover {
-  transform: translateY(-6px);
 
-  box-shadow: var(--shadow-hover);
-
-  border-color:
-    rgba(255, 244, 223, 0.16);
+  transform:
+    translateY(-7px);
 
   background:
     linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.12),
-      rgba(255, 255, 255, 0.05)
+      rgba(255, 255, 255, 0.105),
+      rgba(255, 255, 255, 0.04)
     );
+
+  border-color:
+    var(--border-hover);
+
+  box-shadow:
+    var(--shadow-hover);
 }
 
 
 .profile-card:active {
+
   transform:
     translateY(-2px)
     scale(0.985);
@@ -328,6 +414,7 @@ select {
 
 
 .profile-icon {
+
   width: 61px;
   height: 61px;
 
@@ -336,10 +423,10 @@ select {
 
   border-radius: 18px;
 
-  color: #f0d9c6;
+  color: #efd5c1;
 
   background:
-    rgba(255, 244, 223, 0.08);
+    rgba(255, 244, 223, 0.075);
 
   border:
     1px solid
@@ -348,6 +435,7 @@ select {
 
 
 .profile-icon svg {
+
   width: 31px;
   height: 31px;
 
@@ -356,31 +444,26 @@ select {
 
 
 .profile-name {
+
   display: block;
-
-  font-family:
-    "Manrope",
-    sans-serif;
-
-  font-size: 24px;
-  font-weight: 650;
-
-  letter-spacing: -0.035em;
 
   margin-bottom: 5px;
 
   color: var(--cream);
+
+  font-size: 23px;
+
+  font-weight: 600;
+
+  letter-spacing: -0.035em;
 }
 
 
 .profile-role {
-  color: #bfaea1;
 
-  font-family:
-    "Manrope",
-    sans-serif;
+  color: #baa89b;
 
-  font-size: 14px;
+  font-size: 13px;
 
   font-weight: 500;
 
@@ -389,67 +472,80 @@ select {
 
 
 .profile-arrow {
+
   position: absolute;
 
   right: 25px;
-  bottom: 26px;
+  bottom: 25px;
+
+  width: 37px;
+  height: 37px;
 
   display: grid;
   place-items: center;
 
-  width: 36px;
-  height: 36px;
-
   border-radius: 50%;
 
-  color: #f0d9c6;
+  color: #efd5c1;
 
   background:
     rgba(255, 244, 223, 0.07);
 
   font-size: 20px;
+
+  transition:
+    transform 180ms ease,
+    background 180ms ease;
 }
 
 
-/* =========================
+.profile-card:hover
+.profile-arrow {
+
+  transform:
+    translateX(2px);
+
+  background:
+    rgba(255, 244, 223, 0.11);
+}
+
+
+/* =========================================
    FOOTER
-========================= */
+========================================= */
 
 .app-footer {
+
   margin-top: auto;
 
-  padding-top: 65px;
+  padding-top: 66px;
 
   text-align: center;
 }
 
 
 .admin-link {
+
   padding: 13px 18px;
 
   border-radius: 14px;
 
-  color: #a89184;
+  color: #a69082;
 
   background: transparent;
 
-  font-family:
-    "Manrope",
-    sans-serif;
-
-  font-size: 14px;
+  font-size: 13px;
 
   font-weight: 600;
 
-  letter-spacing: -0.015em;
-
   transition:
-    background 160ms ease,
-    color 160ms ease;
+    color 160ms ease,
+    background 160ms ease;
 }
 
 
 .admin-link:hover {
+
   color: var(--cream);
 
   background:
@@ -457,11 +553,12 @@ select {
 }
 
 
-/* =========================
-   MODALES
-========================= */
+/* =========================================
+   MODAL
+========================================= */
 
 .modal-overlay {
+
   position: fixed;
 
   inset: 0;
@@ -476,10 +573,10 @@ select {
   padding: 22px;
 
   background:
-    rgba(6, 0, 0, 0.64);
+    rgba(5, 0, 0, 0.72);
 
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 
   opacity: 0;
 
@@ -492,6 +589,7 @@ select {
 
 
 .modal-overlay.active {
+
   opacity: 1;
 
   visibility: visible;
@@ -499,9 +597,14 @@ select {
 
 
 .modal-card {
+
   position: relative;
 
-  width: min(460px, 100%);
+  width:
+    min(
+      460px,
+      100%
+    );
 
   max-height:
     calc(
@@ -519,17 +622,17 @@ select {
   background:
     linear-gradient(
       145deg,
-      rgba(47, 5, 5, 0.96),
-      rgba(22, 0, 0, 0.98)
+      rgba(47, 4, 4, 0.98),
+      rgba(16, 0, 0, 0.985)
     );
 
   border:
     1px solid
-    rgba(255, 244, 223, 0.10);
+    rgba(255, 244, 223, 0.11);
 
   box-shadow:
-    0 40px 100px
-    rgba(0, 0, 0, 0.55);
+    0 40px 110px
+    rgba(0, 0, 0, 0.66);
 
   transform:
     translateY(28px)
@@ -547,7 +650,9 @@ select {
 }
 
 
-.modal-overlay.active .modal-card {
+.modal-overlay.active
+.modal-card {
+
   transform:
     translateY(0)
     scale(1);
@@ -555,6 +660,7 @@ select {
 
 
 .modal-card.admin-modal {
+
   width:
     min(
       900px,
@@ -564,6 +670,7 @@ select {
 
 
 .modal-close {
+
   position: absolute;
 
   top: 18px;
@@ -577,12 +684,13 @@ select {
 
   border-radius: 50%;
 
-  color: #cdbdaf;
+  color: #cabaae;
 
   background:
     rgba(255, 244, 223, 0.07);
 
   font-size: 24px;
+
   line-height: 1;
 
   transition:
@@ -592,36 +700,40 @@ select {
 
 
 .modal-close:hover {
+
+  transform:
+    scale(1.05);
+
   background:
     rgba(255, 244, 223, 0.12);
-
-  transform: scale(1.05);
 }
 
 
 .modal-icon {
+
   width: 62px;
   height: 62px;
 
   display: grid;
   place-items: center;
 
+  margin-bottom: 22px;
+
   border-radius: 19px;
 
-  color: #f0d9c6;
+  color: #efd5c1;
 
   background:
-    rgba(255, 244, 223, 0.08);
+    rgba(255, 244, 223, 0.075);
 
   border:
     1px solid
     rgba(255, 244, 223, 0.07);
-
-  margin-bottom: 22px;
 }
 
 
 .modal-icon svg {
+
   width: 31px;
   height: 31px;
 
@@ -630,66 +742,74 @@ select {
 
 
 .modal-title {
+
+  color: var(--cream);
+
   font-family:
     "Cormorant Garamond",
     Georgia,
     serif;
 
-  font-size: 34px;
-
-  letter-spacing: -0.025em;
+  font-size: 36px;
 
   font-weight: 600;
 
   line-height: 1;
 
-  color: var(--cream);
+  letter-spacing: -0.025em;
 }
 
 
 .modal-description {
-  margin-top: 8px;
+
+  margin-top: 10px;
 
   color: var(--text-muted);
 
-  line-height: 1.5;
+  font-size: 14px;
 
-  font-size: 15px;
+  line-height: 1.55;
 }
 
 
-/* =========================
+/* =========================================
    FORMULARIOS
-========================= */
+========================================= */
 
 .form-group {
-  margin-top: 25px;
+
+  margin-top: 26px;
 }
 
 
 .form-group label,
 .field label {
+
   display: block;
 
   margin-bottom: 8px;
 
-  color: #d5c4b6;
+  color: #d4c1b3;
 
-  font-size: 13px;
+  font-size: 12px;
+
   font-weight: 700;
 }
 
 
 .form-control {
+
   width: 100%;
 
-  min-height: 51px;
+  min-height: 52px;
 
-  padding: 0 15px;
+  padding:
+    0
+    15px;
 
   border:
     1px solid
-    rgba(255, 244, 223, 0.10);
+    rgba(255, 244, 223, 0.11);
 
   border-radius: 15px;
 
@@ -698,40 +818,42 @@ select {
   color: var(--cream);
 
   background:
-    rgba(255, 255, 255, 0.06);
-
-  font-family:
-    "Manrope",
-    sans-serif;
+    rgba(255, 255, 255, 0.055);
 
   font-weight: 500;
 
   transition:
+    background 150ms ease,
     border-color 150ms ease,
-    box-shadow 150ms ease,
-    background 150ms ease;
+    box-shadow 150ms ease;
 }
 
 
 .form-control::placeholder {
-  color: #8d7b70;
+
+  color: #806e64;
 }
 
 
 .form-control:focus {
+
   background:
-    rgba(255, 255, 255, 0.09);
+    rgba(255, 255, 255, 0.085);
 
   border-color:
-    rgba(255, 244, 223, 0.28);
+    rgba(255, 244, 223, 0.27);
 
   box-shadow:
-    0 0 0 4px
-    rgba(255, 244, 223, 0.05);
+    0
+    0
+    0
+    4px
+    rgba(255, 244, 223, 0.045);
 }
 
 
 .primary-button {
+
   width: 100%;
 
   min-height: 52px;
@@ -746,53 +868,54 @@ select {
     linear-gradient(
       145deg,
       #7a0b0b,
-      #550000
+      #510000
     );
-
-  font-family:
-    "Manrope",
-    sans-serif;
 
   font-weight: 600;
 
-  letter-spacing: -0.015em;
-
   box-shadow:
-    0 12px 24px
+    0 14px 28px
     rgba(0, 0, 0, 0.30);
 
   transition:
     transform 150ms ease,
-    box-shadow 150ms ease,
-    background 150ms ease;
+    background 150ms ease,
+    box-shadow 150ms ease;
 }
 
 
 .primary-button:hover {
-  transform: translateY(-2px);
+
+  transform:
+    translateY(-2px);
 
   background:
     linear-gradient(
       145deg,
-      #8a1111,
-      #620000
+      #891212,
+      #610000
     );
 
   box-shadow:
-    0 16px 30px
-    rgba(0, 0, 0, 0.38);
+    0 18px 34px
+    rgba(0, 0, 0, 0.40);
 }
 
 
 .primary-button:active {
-  transform: scale(0.985);
+
+  transform:
+    scale(0.985);
 }
 
 
 .secondary-button {
+
   min-height: 45px;
 
-  padding: 0 17px;
+  padding:
+    0
+    17px;
 
   border-radius: 13px;
 
@@ -801,62 +924,61 @@ select {
   background:
     rgba(255, 244, 223, 0.08);
 
-  font-family:
-    "Manrope",
-    sans-serif;
-
   font-weight: 600;
 
-  letter-spacing: -0.015em;
+  transition:
+    background
+    150ms
+    ease;
 }
 
 
 .secondary-button:hover {
+
   background:
-    rgba(255, 244, 223, 0.12);
+    rgba(255, 244, 223, 0.13);
 }
 
 
 .danger-button {
+
   min-height: 42px;
 
-  padding: 0 15px;
+  padding:
+    0
+    15px;
 
   border-radius: 12px;
 
-  color: #ff9b9b;
+  color: #ffabab;
 
   background:
-    rgba(180, 0, 0, 0.12);
-
-  font-family:
-    "Manrope",
-    sans-serif;
+    rgba(160, 0, 0, 0.16);
 
   font-weight: 600;
-
-  letter-spacing: -0.015em;
 }
 
 
 .error-message {
+
   min-height: 20px;
 
   margin-top: 11px;
 
-  color: #ff9a9a;
+  color: #ff9999;
 
-  font-size: 13px;
+  font-size: 12px;
 
   font-weight: 600;
 }
 
 
-/* =========================
+/* =========================================
    ADMINISTRADOR
-========================= */
+========================================= */
 
 .admin-header {
+
   padding-right: 45px;
 
   margin-bottom: 26px;
@@ -864,6 +986,7 @@ select {
 
 
 .admin-title-row {
+
   display: flex;
 
   justify-content: space-between;
@@ -876,29 +999,34 @@ select {
 
 
 .admin-title-row h2 {
+
+  color: var(--cream);
+
   font-family:
     "Cormorant Garamond",
     Georgia,
     serif;
 
-  font-size: 36px;
+  font-size: 38px;
 
   font-weight: 600;
 
   letter-spacing: -0.025em;
-
-  color: var(--cream);
 }
 
 
 .admin-subtitle {
+
   color: var(--text-muted);
+
+  font-size: 14px;
 
   line-height: 1.5;
 }
 
 
 .admin-list {
+
   display: flex;
 
   flex-direction: column;
@@ -910,6 +1038,7 @@ select {
 
 
 .admin-profile {
+
   padding: 20px;
 
   border-radius: 21px;
@@ -919,11 +1048,12 @@ select {
 
   border:
     1px solid
-    rgba(255, 244, 223, 0.07);
+    rgba(255, 244, 223, 0.075);
 }
 
 
 .admin-profile-header {
+
   display: flex;
 
   justify-content: space-between;
@@ -936,15 +1066,17 @@ select {
 
 
 .admin-profile-name {
-  font-size: 16px;
-
-  font-weight: 650;
 
   color: var(--cream);
+
+  font-size: 15px;
+
+  font-weight: 600;
 }
 
 
 .admin-fields {
+
   display: grid;
 
   grid-template-columns:
@@ -958,11 +1090,14 @@ select {
 
 .field input,
 .field select {
+
   width: 100%;
 
-  min-height: 44px;
+  min-height: 45px;
 
-  padding: 0 12px;
+  padding:
+    0
+    12px;
 
   border:
     1px solid
@@ -973,41 +1108,42 @@ select {
   border-radius: 12px;
 
   background:
-    rgba(255, 255, 255, 0.06);
+    rgba(255, 255, 255, 0.055);
 
   color: var(--cream);
-
-  font-family:
-    "Manrope",
-    sans-serif;
 
   font-weight: 500;
 }
 
 
 .field select option {
-  background: #230000;
 
   color: var(--cream);
+
+  background: #220000;
 }
 
 
 .field input:focus,
 .field select:focus {
+
   border-color:
-    rgba(255, 244, 223, 0.28);
+    rgba(255, 244, 223, 0.27);
 
   box-shadow:
-    0 0 0 3px
+    0
+    0
+    0
+    3px
     rgba(255, 244, 223, 0.04);
 }
 
 
 .admin-actions {
+
   display: flex;
 
   justify-content: space-between;
-
   align-items: center;
 
   gap: 12px;
@@ -1017,53 +1153,58 @@ select {
 
 
 .save-status {
-  color: #9bc18f;
 
-  font-size: 13px;
+  color: #a8cb9d;
+
+  font-size: 12px;
 
   font-weight: 600;
 }
 
 
-/* =========================
-   MENSAJE DE ÉXITO
-========================= */
+/* =========================================
+   ACCESO CORRECTO
+========================================= */
 
 .success-icon {
+
   width: 66px;
   height: 66px;
 
   display: grid;
   place-items: center;
 
+  margin-bottom: 20px;
+
   border-radius: 50%;
 
-  color: #b7d7ae;
+  color: #b8dcae;
 
   background:
-    rgba(117, 161, 104, 0.12);
+    rgba(105, 154, 91, 0.14);
 
   font-size: 31px;
-
-  margin-bottom: 20px;
 }
 
 
 .success-role {
+
   display: inline-flex;
 
   margin-top: 17px;
 
-  padding: 8px 12px;
+  padding:
+    8px
+    12px;
 
   border-radius: 999px;
 
-  color: #f0d9c6;
+  color: #efd5c1;
 
   background:
     rgba(255, 244, 223, 0.07);
 
-  font-size: 13px;
+  font-size: 12px;
 
   font-weight: 600;
 
@@ -1071,71 +1212,108 @@ select {
 }
 
 
-/* =========================
+/* =========================================
    ANIMACIONES
-========================= */
+========================================= */
 
 @keyframes profileEnter {
+
   from {
+
     opacity: 0;
 
     transform:
-      translateY(45px)
-      scale(0.97);
+      translateY(55px)
+      scale(0.965);
+
   }
 
   to {
+
     opacity: 1;
 
     transform:
       translateY(0)
       scale(1);
+
   }
+
 }
 
 
 @keyframes heroFade {
+
   from {
+
     opacity: 0;
 
     transform:
-      translateY(12px);
+      translateY(15px);
+
   }
 
   to {
+
     opacity: 1;
 
     transform:
       translateY(0);
+
   }
+
 }
 
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* =========================================
+   MOBILE
+========================================= */
 
-@media (max-width: 720px) {
+@media
+(max-width: 720px) {
+
+  .background-glow {
+
+    width: 220vw;
+
+    bottom: -34vh;
+  }
+
 
   .app-shell {
+
     padding:
-      45px
+      42px
       18px
-      25px;
+      24px;
   }
 
 
   .hero {
+
     margin-bottom: 38px;
   }
 
 
+  .hero h1 {
+
+    font-size:
+      clamp(
+        42px,
+        13vw,
+        56px
+      );
+  }
+
+
   .profiles-grid {
-    grid-template-columns: 1fr;
+
+    grid-template-columns:
+      1fr;
   }
 
 
   .profile-card {
+
     min-height: 155px;
 
     padding: 22px;
@@ -1143,16 +1321,18 @@ select {
 
 
   .profile-icon {
+
     width: 52px;
     height: 52px;
 
-    border-radius: 16px;
+    margin-bottom: 27px;
 
-    margin-bottom: 26px;
+    border-radius: 16px;
   }
 
 
   .modal-card {
+
     padding:
       30px
       22px
@@ -1161,19 +1341,43 @@ select {
 
 
   .admin-fields {
-    grid-template-columns: 1fr;
+
+    grid-template-columns:
+      1fr;
   }
 
 
   .admin-actions {
-    flex-direction: column;
 
-    align-items: stretch;
+    flex-direction:
+      column;
+
+    align-items:
+      stretch;
   }
 
 
   .secondary-button {
+
     width: 100%;
+  }
+
+
+  .admin-actions > div {
+
+    width: 100%;
+  }
+
+
+  #saveProfiles {
+
+    width: 100% !important;
+
+    margin:
+      10px
+      0
+      0
+      0 !important;
   }
 
 }
