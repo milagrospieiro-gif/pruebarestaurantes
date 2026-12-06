@@ -1,5 +1,5 @@
 /* =========================================================
-   CONFIGURACIÓN GENERAL
+   CONFIGURACIÓN
 ========================================================= */
 
 const PROFILE_STORAGE_KEY =
@@ -14,10 +14,6 @@ const ORDERS_STORAGE_KEY =
 const ADMIN_PASSWORD =
   "123456";
 
-
-/* =========================================================
-   PERFILES INICIALES
-========================================================= */
 
 const defaultProfiles = [
   {
@@ -43,10 +39,6 @@ const defaultProfiles = [
 ];
 
 
-/* =========================================================
-   MESAS INICIALES
-========================================================= */
-
 const defaultTables =
   Array.from(
     { length: 8 },
@@ -64,13 +56,6 @@ const defaultTables =
     })
   );
 
-
-/* =========================================================
-   MENÚ DE PRUEBA
-
-   Después podemos pasar esto a un JSON o
-   administrarlo desde el perfil Encargado.
-========================================================= */
 
 const menuData = {
 
@@ -172,7 +157,7 @@ const menuData = {
 
 
 /* =========================================================
-   ELEMENTOS DOM
+   DOM
 ========================================================= */
 
 const loginView =
@@ -385,31 +370,11 @@ function saveOrders() {
 function escapeHTML(value) {
 
   return String(value)
-
-    .replaceAll(
-      "&",
-      "&amp;"
-    )
-
-    .replaceAll(
-      "<",
-      "&lt;"
-    )
-
-    .replaceAll(
-      ">",
-      "&gt;"
-    )
-
-    .replaceAll(
-      '"',
-      "&quot;"
-    )
-
-    .replaceAll(
-      "'",
-      "&#039;"
-    );
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
 
 }
 
@@ -530,22 +495,6 @@ function formatTime(value) {
 }
 
 
-function formatDate(value) {
-
-  if (!value) {
-    return "";
-  }
-
-
-  return new Date(
-    value
-  ).toLocaleDateString(
-    "es-AR"
-  );
-
-}
-
-
 function tableNumbers(table) {
 
   return [
@@ -653,6 +602,54 @@ function showToast(message) {
 
 
 /* =========================================================
+   TEMA VISUAL SEGÚN PERFIL
+========================================================= */
+
+function applyRoleTheme() {
+
+  const isWaiter =
+    currentUser?.role ===
+    "mozo";
+
+
+  document.body.classList.toggle(
+    "waiter-theme-active",
+    isWaiter
+  );
+
+
+  if (
+    isWaiter
+  ) {
+
+    document
+      .querySelector(
+        'meta[name="theme-color"]'
+      )
+      ?.setAttribute(
+        "content",
+        "#fff7e9"
+      );
+
+  }
+
+  else {
+
+    document
+      .querySelector(
+        'meta[name="theme-color"]'
+      )
+      ?.setAttribute(
+        "content",
+        "#090000"
+      );
+
+  }
+
+}
+
+
+/* =========================================================
    ICONOS
 ========================================================= */
 
@@ -670,7 +667,6 @@ function profileIcon(role) {
         stroke-linecap="round"
         stroke-linejoin="round"
       >
-
         <path d="M6 13.5h12"></path>
         <path d="M8 13.5V20"></path>
         <path d="M16 13.5V20"></path>
@@ -687,7 +683,6 @@ function profileIcon(role) {
             C20 12 18.5 13.5 16.5 13.5
           "
         ></path>
-
       </svg>
     `;
 
@@ -702,7 +697,6 @@ function profileIcon(role) {
       stroke-linecap="round"
       stroke-linejoin="round"
     >
-
       <circle
         cx="12"
         cy="8"
@@ -716,7 +710,6 @@ function profileIcon(role) {
           C15.6 14 18.5 16.5 18.5 20
         "
       ></path>
-
     </svg>
   `;
 
@@ -767,7 +760,6 @@ function renderProfiles() {
           )}
         </div>
 
-
         <div>
 
           <span
@@ -789,7 +781,6 @@ function renderProfiles() {
           </span>
 
         </div>
-
 
         <span
           class="profile-arrow"
@@ -862,7 +853,6 @@ function openProfileLogin(
         Ingresá la contraseña del perfil para continuar.
       </p>
 
-
       <form
         id="profileLoginForm"
       >
@@ -889,7 +879,6 @@ function openProfileLogin(
           ></div>
 
         </div>
-
 
         <button
           class="primary-button"
@@ -965,7 +954,7 @@ function openProfileLogin(
 
 
 /* =========================================================
-   CAMBIAR VISTA
+   ENTRAR / SALIR
 ========================================================= */
 
 function enterRoleApp() {
@@ -988,6 +977,8 @@ function enterRoleApp() {
   }
 
 
+  applyRoleTheme();
+
   renderCurrentRole();
 
 }
@@ -997,6 +988,22 @@ function logout() {
 
   currentUser =
     null;
+
+
+  document.body.classList.remove(
+    "waiter-theme-active"
+  );
+
+
+  document
+    .querySelector(
+      'meta[name="theme-color"]'
+    )
+    ?.setAttribute(
+      "content",
+      "#090000"
+    );
+
 
   roleApp.hidden =
     true;
@@ -1014,6 +1021,9 @@ function renderCurrentRole() {
   if (!currentUser) {
     return;
   }
+
+
+  applyRoleTheme();
 
 
   tables =
@@ -1060,7 +1070,7 @@ function renderCurrentRole() {
 
 
 /* =========================================================
-   HEADER DE ROLES
+   CABECERA
 ========================================================= */
 
 function roleHeaderHTML(
@@ -1158,7 +1168,6 @@ function renderWaiterApp() {
     >
       Tomar pedido
     </button>
-
 
     <button
       id="addTableButton"
@@ -1632,7 +1641,7 @@ function waiterTableHTML(
 
 
 /* =========================================================
-   UNIR / SEPARAR MESAS
+   ARRASTRAR MESAS
 ========================================================= */
 
 function bindTableDragAndDrop() {
@@ -1788,9 +1797,7 @@ function mergeTables(
     !first ||
     !second
   ) {
-
     return;
-
   }
 
 
@@ -1824,14 +1831,8 @@ function mergeTables(
   tables =
     tables.filter(
       table =>
-
-        table.id !==
-        firstId
-
-        &&
-
-        table.id !==
-        secondId
+        table.id !== firstId &&
+        table.id !== secondId
     );
 
 
@@ -1857,9 +1858,11 @@ function mergeTables(
 
   saveTables();
 
+
   showToast(
     `Mesas ${members.join(" + ")} unidas.`
   );
+
 
   renderWaiterApp();
 
@@ -1880,9 +1883,7 @@ function separateTable(
     !table ||
     table.occupied
   ) {
-
     return;
-
   }
 
 
@@ -1924,9 +1925,11 @@ function separateTable(
 
   saveTables();
 
+
   showToast(
     "Las mesas fueron separadas."
   );
+
 
   renderWaiterApp();
 
@@ -1974,9 +1977,11 @@ function addTable() {
 
   saveTables();
 
+
   showToast(
     `Mesa ${nextNumber} añadida.`
   );
+
 
   renderWaiterApp();
 
@@ -2104,9 +2109,7 @@ function openOrderModal(
                     required
                   >
 
-                    <option
-                      value=""
-                    >
+                    <option value="">
                       Elegir mesa
                     </option>
 
@@ -2217,33 +2220,17 @@ function openOrderModal(
           class="mode-panel"
         >
 
-          <label
-            class="field"
-          >
-            <span
-              style="
-                display:block;
-                margin-bottom:8px;
-                font-size:12px;
-                color:#d4c1b3;
-              "
-            >
-              Pedido
-            </span>
-
-            <textarea
-              id="manualOrder"
-              class="form-control"
-              placeholder="Ej: 2 milanesas con papas, una sin sal..."
-            >${
-              existingOrder
-                ? escapeHTML(
-                    existingOrder.manualText || ""
-                  )
-                : ""
-            }</textarea>
-
-          </label>
+          <textarea
+            id="manualOrder"
+            class="form-control"
+            placeholder="Ej: 2 milanesas con papas, una sin sal..."
+          >${
+            existingOrder
+              ? escapeHTML(
+                  existingOrder.manualText || ""
+                )
+              : ""
+          }</textarea>
 
         </div>
 
@@ -2397,17 +2384,14 @@ function openOrderModal(
 
 
     manualPanel.hidden =
-      mode !==
-      "manual";
+      mode !== "manual";
 
     menuPanel.hidden =
-      mode !==
-      "menu";
+      mode !== "menu";
 
 
     modeSelected.textContent =
-      mode ===
-      "manual"
+      mode === "manual"
         ? "Opción elegida: pedido tipeado"
         : "Opción elegida: desplegables del menú";
 
@@ -3050,7 +3034,7 @@ function openOrderModal(
 
 
 /* =========================================================
-   TARJETAS DE PEDIDO
+   PEDIDOS
 ========================================================= */
 
 function orderPreview(
@@ -3253,10 +3237,6 @@ function waiterOrderCardHTML(
 }
 
 
-/* =========================================================
-   ACCIONES DEL PEDIDO
-========================================================= */
-
 function bindOrderActions() {
 
   document
@@ -3390,9 +3370,11 @@ function markOrderDelivered(
 
   saveOrders();
 
+
   showToast(
     "Pedido marcado como entregado."
   );
+
 
   renderCurrentRole();
 
@@ -3456,6 +3438,7 @@ function finishOrder(
     "Pedido terminado. La mesa quedó libre."
   );
 
+
   renderCurrentRole();
 
 }
@@ -3518,9 +3501,11 @@ function deleteOrder(
 
   saveOrders();
 
+
   showToast(
     "Pedido eliminado."
   );
+
 
   renderCurrentRole();
 
@@ -3528,7 +3513,7 @@ function deleteOrder(
 
 
 /* =========================================================
-   DETALLE PEDIDO
+   DETALLE
 ========================================================= */
 
 function openOrderDetail(
@@ -3696,7 +3681,7 @@ function openOrderDetail(
 
 
 /* =========================================================
-   PEDIDOS TERMINADOS
+   TERMINADOS
 ========================================================= */
 
 function completedOrdersHTML() {
@@ -3709,7 +3694,6 @@ function completedOrdersHTML() {
 
   const completed =
     orders
-
       .filter(
         order =>
 
@@ -4142,7 +4126,7 @@ function statisticsHTML() {
 
 
 /* =========================================================
-   EVENTOS DEL CONTENIDO MOZO
+   EVENTOS MOZO
 ========================================================= */
 
 function bindWaiterSectionEvents() {
@@ -4220,20 +4204,18 @@ function bindWaiterSectionEvents() {
 
 
 /* =========================================================
-   COCINA - VERSIÓN BASE
+   COCINA BASE
 ========================================================= */
 
 function renderKitchenApp() {
 
   const activeOrders =
     orders
-
       .filter(
         order =>
           order.status !==
           "completed"
       )
-
       .sort(
         (a, b) =>
           new Date(
@@ -4274,9 +4256,7 @@ function renderKitchenApp() {
             <p
               class="section-description"
             >
-              Esta es la versión base.
-              Más adelante vamos a diseñar
-              el flujo específico de Cocina.
+              Los pedidos confirmados por los mozos aparecen acá.
             </p>
 
           </div>
@@ -4306,7 +4286,7 @@ function renderKitchenApp() {
             `
             : emptyStateHTML(
                 "No hay pedidos pendientes",
-                "Los pedidos confirmados por los mozos aparecerán acá."
+                "Los pedidos confirmados aparecerán acá."
               )
         }
 
@@ -4406,7 +4386,7 @@ function kitchenOrderHTML(
 
 
 /* =========================================================
-   ENCARGADO - VERSIÓN BASE
+   ENCARGADO BASE
 ========================================================= */
 
 function renderManagerApp() {
@@ -4512,13 +4492,11 @@ function managerOrdersHTML() {
 
   const todayOrders =
     orders
-
       .filter(
         order =>
           order.dateKey ===
           today
       )
-
       .sort(
         (a, b) =>
           new Date(
@@ -4715,9 +4693,7 @@ function managerTablesHTML() {
 
         ${
           tables
-
             .slice()
-
             .sort(
               (a, b) =>
                 Math.min(
@@ -4728,7 +4704,6 @@ function managerTablesHTML() {
                   ...b.members
                 )
             )
-
             .map(
               table => {
 
@@ -4811,7 +4786,6 @@ function managerTablesHTML() {
 
               }
             )
-
             .join("")
         }
 
@@ -4919,7 +4893,7 @@ function closeModal() {
 
 
 /* =========================================================
-   ADMIN LOGIN
+   LOGIN ADMIN
 ========================================================= */
 
 function openAdminLogin() {
@@ -5453,9 +5427,7 @@ function bindDeleteProfileButtons() {
                 `¿Eliminar el perfil "${profile.name}"?`
               )
             ) {
-
               return;
-
             }
 
 
@@ -5533,10 +5505,7 @@ document.addEventListener(
 
 
 /* =========================================================
-   SINCRONIZACIÓN ENTRE PESTAÑAS
-
-   Si Cocina y Mozo están abiertos en dos pestañas del
-   mismo navegador, los cambios se actualizan.
+   SINCRONIZACIÓN LOCAL
 ========================================================= */
 
 window.addEventListener(
