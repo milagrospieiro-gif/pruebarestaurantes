@@ -543,16 +543,6 @@ function showProfileSuccess(profile) {
       "click",
       () => {
 
-        /*
-          ACÁ vamos a conectar
-          posteriormente cada rol
-          con su pantalla:
-
-          - Mozo
-          - Cocina
-          - Encargado
-        */
-
         closeModal();
 
       }
