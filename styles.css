@@ -1,5 +1,4 @@
 :root {
-
   --wine: #550000;
   --wine-light: #740707;
   --wine-bright: #8b1010;
@@ -13,25 +12,19 @@
   --text: #fff4df;
   --text-muted: #bca99b;
 
-  --glass:
-    rgba(255, 255, 255, 0.055);
+  --green: #4f9c68;
+  --green-soft: rgba(79, 156, 104, 0.18);
 
-  --glass-hover:
-    rgba(255, 255, 255, 0.085);
+  --red: #c44545;
+  --red-soft: rgba(196, 69, 69, 0.18);
 
-  --border:
-    rgba(255, 244, 223, 0.09);
+  --glass: rgba(255, 255, 255, 0.055);
 
-  --border-hover:
-    rgba(255, 244, 223, 0.18);
+  --border: rgba(255, 244, 223, 0.09);
 
   --shadow:
     0 24px 60px rgba(0, 0, 0, 0.42),
     0 6px 20px rgba(0, 0, 0, 0.26);
-
-  --shadow-hover:
-    0 32px 80px rgba(0, 0, 0, 0.52),
-    0 12px 30px rgba(0, 0, 0, 0.30);
 
   --radius-xl: 32px;
   --radius-lg: 24px;
@@ -40,9 +33,9 @@
 }
 
 
-/* =========================================
+/* =====================================================
    RESET
-========================================= */
+===================================================== */
 
 * {
   box-sizing: border-box;
@@ -58,8 +51,6 @@ html {
 
 
 body {
-  position: relative;
-
   min-height: 100vh;
 
   overflow-x: hidden;
@@ -71,7 +62,7 @@ body {
     "Segoe UI",
     sans-serif;
 
-  color: var(--text);
+  color: var(--cream);
 
   background:
     linear-gradient(
@@ -86,9 +77,38 @@ body {
 }
 
 
-/* =========================================
-   RESPLANDOR GRANATE DESDE ABAJO
-========================================= */
+[hidden] {
+  display: none !important;
+}
+
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+
+button,
+select {
+  cursor: pointer;
+}
+
+
+button {
+  border: 0;
+}
+
+
+textarea {
+  resize: vertical;
+}
+
+
+/* =====================================================
+   FONDO
+===================================================== */
 
 .background-glow {
   position: fixed;
@@ -114,58 +134,19 @@ body {
       rgba(95, 0, 0, 0.70) 22%,
       rgba(75, 0, 0, 0.46) 40%,
       rgba(55, 0, 0, 0.22) 58%,
-      rgba(23, 0, 0, 0) 76%
+      transparent 76%
     );
 
   filter: blur(10px);
 }
 
 
-body::before {
-  content: "";
-
-  position: fixed;
-
-  inset: 0;
-
-  pointer-events: none;
-
-  z-index: 0;
-
-  background:
-    radial-gradient(
-      circle at 50% -10%,
-      rgba(0, 0, 0, 0.55),
-      transparent 48%
-    );
-}
-
-
-/* =========================================
-   GENERAL
-========================================= */
-
-button,
-input,
-select {
-  font: inherit;
-}
-
-
-button {
-  border: none;
-}
-
-
-button,
-select {
-  cursor: pointer;
-}
-
+/* =====================================================
+   LOGIN
+===================================================== */
 
 .app-shell {
   position: relative;
-
   z-index: 1;
 
   min-height: 100vh;
@@ -184,17 +165,13 @@ select {
 }
 
 
-/* =========================================
-   CABECERA
-========================================= */
-
 .hero {
   text-align: center;
 
   margin-bottom: 56px;
 
   animation:
-    heroFade
+    fadeUp
     650ms
     ease
     both;
@@ -208,9 +185,7 @@ select {
   display: grid;
   place-items: center;
 
-  margin:
-    0 auto
-    23px;
+  margin: 0 auto 23px;
 
   border-radius: 20px;
 
@@ -229,29 +204,20 @@ select {
 
   font-family:
     "Bodoni Moda",
-    "Times New Roman",
     serif;
 
   font-size: 38px;
   font-weight: 500;
 
-  line-height: 1;
-
   box-shadow:
-    0 18px 40px rgba(0, 0, 0, 0.40),
-    0 8px 28px rgba(85, 0, 0, 0.22);
+    0 18px 40px rgba(0, 0, 0, 0.40);
 }
 
 
 .eyebrow {
   color: #d8b9a8;
 
-  font-family:
-    "Manrope",
-    sans-serif;
-
   font-size: 11px;
-
   font-weight: 700;
 
   letter-spacing: 0.24em;
@@ -265,7 +231,6 @@ select {
 
   font-family:
     "Bodoni Moda",
-    "Times New Roman",
     serif;
 
   font-size:
@@ -288,19 +253,13 @@ select {
 
   color: var(--text-muted);
 
-  font-family:
-    "Manrope",
-    sans-serif;
-
   font-size: 16px;
-
-  font-weight: 400;
 }
 
 
-/* =========================================
-   PERFILES
-========================================= */
+/* =====================================================
+   TARJETAS PERFIL
+===================================================== */
 
 .profiles-grid {
   width: min(900px, 100%);
@@ -339,8 +298,7 @@ select {
     1px solid
     var(--border);
 
-  border-radius:
-    var(--radius-lg);
+  border-radius: 24px;
 
   background:
     linear-gradient(
@@ -350,17 +308,10 @@ select {
     );
 
   backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
 
   box-shadow: var(--shadow);
 
   opacity: 0;
-
-  transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    background 180ms ease,
-    box-shadow 180ms ease;
 
   animation:
     profileEnter
@@ -375,37 +326,24 @@ select {
 
   animation-delay:
     calc(
-      var(--delay)
-      * 120ms
-      +
-      80ms
+      var(--delay) * 120ms
     );
+
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
 }
 
 
 .profile-card:hover {
-  transform:
-    translateY(-7px);
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.105),
-      rgba(255, 255, 255, 0.04)
-    );
+  transform: translateY(-7px);
 
   border-color:
-    var(--border-hover);
+    rgba(255, 244, 223, 0.18);
 
-  box-shadow:
-    var(--shadow-hover);
-}
-
-
-.profile-card:active {
-  transform:
-    translateY(-2px)
-    scale(0.985);
+  background:
+    rgba(255, 255, 255, 0.09);
 }
 
 
@@ -422,14 +360,11 @@ select {
 
   background:
     rgba(255, 244, 223, 0.075);
-
-  border:
-    1px solid
-    rgba(255, 244, 223, 0.07);
 }
 
 
-.profile-icon svg {
+.profile-icon svg,
+.modal-icon svg {
   width: 31px;
   height: 31px;
 
@@ -444,28 +379,15 @@ select {
 
   color: var(--cream);
 
-  font-family:
-    "Manrope",
-    sans-serif;
-
   font-size: 23px;
-
   font-weight: 600;
-
-  letter-spacing: -0.035em;
 }
 
 
 .profile-role {
   color: #baa89b;
 
-  font-family:
-    "Manrope",
-    sans-serif;
-
   font-size: 13px;
-
-  font-weight: 500;
 
   text-transform: capitalize;
 }
@@ -489,33 +411,13 @@ select {
 
   background:
     rgba(255, 244, 223, 0.07);
-
-  font-size: 20px;
-
-  transition:
-    transform 180ms ease,
-    background 180ms ease;
 }
 
-
-.profile-card:hover
-.profile-arrow {
-  transform:
-    translateX(2px);
-
-  background:
-    rgba(255, 244, 223, 0.11);
-}
-
-
-/* =========================================
-   FOOTER
-========================================= */
 
 .app-footer {
   margin-top: auto;
 
-  padding-top: 66px;
+  padding-top: 65px;
 
   text-align: center;
 }
@@ -530,17 +432,8 @@ select {
 
   background: transparent;
 
-  font-family:
-    "Manrope",
-    sans-serif;
-
   font-size: 13px;
-
   font-weight: 600;
-
-  transition:
-    color 160ms ease,
-    background 160ms ease;
 }
 
 
@@ -552,9 +445,812 @@ select {
 }
 
 
-/* =========================================
+/* =====================================================
+   APP INTERNA
+===================================================== */
+
+.role-app {
+  position: relative;
+
+  z-index: 2;
+
+  width: min(1440px, 100%);
+
+  min-height: 100vh;
+
+  margin: 0 auto;
+
+  padding:
+    28px
+    32px
+    50px;
+
+  animation:
+    fadeUp
+    350ms
+    ease;
+}
+
+
+.role-header {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 30px;
+
+  padding-bottom: 25px;
+
+  border-bottom:
+    1px solid
+    rgba(255, 244, 223, 0.08);
+}
+
+
+.role-label {
+  color: #b69f90;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.19em;
+
+  text-transform: uppercase;
+}
+
+
+.role-name {
+  margin-top: 4px;
+
+  color: var(--cream);
+
+  font-family:
+    "Bodoni Moda",
+    serif;
+
+  font-size:
+    clamp(
+      34px,
+      5vw,
+      50px
+    );
+
+  font-weight: 500;
+
+  line-height: 1;
+}
+
+
+.role-actions {
+  display: flex;
+
+  gap: 10px;
+
+  margin-top: 18px;
+
+  flex-wrap: wrap;
+}
+
+
+.top-right-actions {
+  display: flex;
+
+  gap: 10px;
+
+  align-items: center;
+}
+
+
+.ghost-button,
+.outline-button {
+  min-height: 43px;
+
+  padding:
+    0
+    17px;
+
+  border-radius: 13px;
+
+  color: #d4c1b3;
+
+  background:
+    rgba(255, 255, 255, 0.055);
+
+  border:
+    1px solid
+    rgba(255, 244, 223, 0.08);
+
+  font-weight: 600;
+}
+
+
+.ghost-button:hover,
+.outline-button:hover {
+  background:
+    rgba(255, 255, 255, 0.09);
+}
+
+
+.action-button {
+  min-height: 44px;
+
+  padding:
+    0
+    18px;
+
+  border-radius: 14px;
+
+  color: var(--cream);
+
+  background:
+    linear-gradient(
+      145deg,
+      #751010,
+      #500000
+    );
+
+  font-weight: 600;
+
+  box-shadow:
+    0 10px 26px
+    rgba(0, 0, 0, 0.25);
+}
+
+
+/* =====================================================
+   NAVEGACIÓN INTERNA
+===================================================== */
+
+.role-tabs {
+  display: flex;
+
+  gap: 8px;
+
+  margin-top: 25px;
+
+  overflow-x: auto;
+
+  padding-bottom: 3px;
+}
+
+
+.role-tab {
+  flex: 0 0 auto;
+
+  min-height: 43px;
+
+  padding:
+    0
+    18px;
+
+  border-radius: 999px;
+
+  color: #a99789;
+
+  background: transparent;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+
+.role-tab:hover {
+  background:
+    rgba(255, 255, 255, 0.045);
+}
+
+
+.role-tab.active {
+  color: var(--cream);
+
+  background:
+    rgba(255, 244, 223, 0.10);
+
+  border:
+    1px solid
+    rgba(255, 244, 223, 0.09);
+}
+
+
+.role-main {
+  margin-top: 32px;
+}
+
+
+/* =====================================================
+   SECCIONES
+===================================================== */
+
+.section-heading {
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 18px;
+}
+
+
+.section-title {
+  color: var(--cream);
+
+  font-family:
+    "Bodoni Moda",
+    serif;
+
+  font-size:
+    clamp(
+      29px,
+      4vw,
+      38px
+    );
+
+  font-weight: 500;
+
+  line-height: 1;
+}
+
+
+.section-description {
+  margin-top: 7px;
+
+  color: #9f8c80;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+
+.section-block + .section-block {
+  margin-top: 45px;
+}
+
+
+/* =====================================================
+   MESAS
+===================================================== */
+
+.tables-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fill,
+      minmax(210px, 1fr)
+    );
+
+  gap: 14px;
+}
+
+
+.table-card {
+  position: relative;
+
+  min-height: 165px;
+
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  border-radius: 20px;
+
+  background:
+    rgba(255, 255, 255, 0.045);
+
+  box-shadow:
+    0 14px 35px
+    rgba(0, 0, 0, 0.22);
+
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+
+.table-card.free {
+  border:
+    2px solid
+    rgba(79, 156, 104, 0.75);
+}
+
+
+.table-card.occupied {
+  border:
+    2px solid
+    rgba(196, 69, 69, 0.78);
+}
+
+
+.table-card[draggable="true"] {
+  cursor: grab;
+}
+
+
+.table-card[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+
+.table-card.dragging {
+  opacity: 0.35;
+
+  transform: scale(0.96);
+}
+
+
+.table-card.drag-over {
+  transform: scale(1.035);
+
+  background:
+    rgba(255, 244, 223, 0.10);
+
+  border-color:
+    #e3cbbb;
+}
+
+
+.table-status-row {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+
+.table-status {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.08em;
+}
+
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+}
+
+
+.free .status-dot {
+  background: #6cc786;
+
+  box-shadow:
+    0 0 12px
+    rgba(108, 199, 134, 0.55);
+}
+
+
+.occupied .status-dot {
+  background: #e45d5d;
+
+  box-shadow:
+    0 0 12px
+    rgba(228, 93, 93, 0.55);
+}
+
+
+.drag-handle {
+  color: #806f64;
+
+  font-size: 17px;
+}
+
+
+.table-name {
+  margin-top: 20px;
+
+  color: var(--cream);
+
+  font-size: 18px;
+
+  font-weight: 600;
+
+  line-height: 1.3;
+}
+
+
+.table-meta {
+  margin-top: 6px;
+
+  color: #a38f82;
+
+  font-size: 12px;
+}
+
+
+.table-footer {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 18px;
+}
+
+
+.table-hint {
+  color: #716158;
+
+  font-size: 10px;
+}
+
+
+.mini-button {
+  min-height: 32px;
+
+  padding:
+    0
+    10px;
+
+  border-radius: 10px;
+
+  color: #d8c5b8;
+
+  background:
+    rgba(255, 255, 255, 0.06);
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   PEDIDOS
+===================================================== */
+
+.orders-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(310px, 1fr)
+    );
+
+  gap: 15px;
+}
+
+
+.order-card {
+  padding: 21px;
+
+  border-radius: 21px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.065),
+      rgba(255, 255, 255, 0.028)
+    );
+
+  border:
+    1px solid
+    rgba(255, 244, 223, 0.08);
+
+  box-shadow:
+    0 17px 40px
+    rgba(0, 0, 0, 0.23);
+}
+
+
+.order-top {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 15px;
+}
+
+
+.order-table {
+  color: var(--cream);
+
+  font-size: 18px;
+
+  font-weight: 650;
+}
+
+
+.order-subtitle {
+  margin-top: 5px;
+
+  color: #9e8c80;
+
+  font-size: 12px;
+}
+
+
+.status-chip {
+  flex: 0 0 auto;
+
+  padding:
+    7px
+    10px;
+
+  border-radius: 999px;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.04em;
+
+  text-transform: uppercase;
+}
+
+
+.status-chip.preparing {
+  color: #f1cf89;
+
+  background:
+    rgba(194, 139, 38, 0.15);
+}
+
+
+.status-chip.delivered {
+  color: #a9d8b4;
+
+  background:
+    rgba(72, 150, 92, 0.16);
+}
+
+
+.status-chip.completed {
+  color: #b5b0aa;
+
+  background:
+    rgba(255, 255, 255, 0.07);
+}
+
+
+.order-preview {
+  min-height: 45px;
+
+  margin-top: 18px;
+
+  color: #d0beb1;
+
+  font-size: 13px;
+
+  line-height: 1.55;
+}
+
+
+.order-actions {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  margin-top: 18px;
+
+  padding-top: 17px;
+
+  border-top:
+    1px solid
+    rgba(255, 244, 223, 0.06);
+}
+
+
+.card-action {
+  min-height: 35px;
+
+  padding:
+    0
+    11px;
+
+  border-radius: 10px;
+
+  color: #cdbbad;
+
+  background:
+    rgba(255, 255, 255, 0.055);
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+
+.card-action:hover {
+  background:
+    rgba(255, 255, 255, 0.09);
+}
+
+
+.card-action.positive {
+  color: #add7b6;
+
+  background:
+    rgba(74, 148, 91, 0.12);
+}
+
+
+.card-action.finish {
+  color: #f4d5bc;
+
+  background:
+    rgba(116, 7, 7, 0.50);
+}
+
+
+.card-action.danger {
+  color: #ee9e9e;
+
+  background:
+    rgba(180, 50, 50, 0.10);
+}
+
+
+/* =====================================================
+   ESTADO VACÍO
+===================================================== */
+
+.empty-state {
+  padding:
+    38px
+    25px;
+
+  border-radius: 20px;
+
+  text-align: center;
+
+  border:
+    1px dashed
+    rgba(255, 244, 223, 0.10);
+
+  background:
+    rgba(255, 255, 255, 0.022);
+}
+
+
+.empty-state strong {
+  display: block;
+
+  color: #d7c5b8;
+
+  font-size: 14px;
+}
+
+
+.empty-state span {
+  display: block;
+
+  margin-top: 7px;
+
+  color: #816f64;
+
+  font-size: 12px;
+}
+
+
+/* =====================================================
+   ESTADÍSTICAS
+===================================================== */
+
+.month-tabs {
+  display: flex;
+
+  gap: 8px;
+
+  overflow-x: auto;
+
+  margin-bottom: 22px;
+}
+
+
+.month-chip {
+  flex: 0 0 auto;
+
+  min-height: 37px;
+
+  padding:
+    0
+    14px;
+
+  border-radius: 999px;
+
+  color: #9c887b;
+
+  background:
+    rgba(255, 255, 255, 0.04);
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+
+.month-chip.active {
+  color: var(--cream);
+
+  background:
+    rgba(255, 244, 223, 0.11);
+}
+
+
+.stats-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  gap: 14px;
+}
+
+
+.stat-card {
+  padding: 22px;
+
+  border-radius: 20px;
+
+  background:
+    rgba(255, 255, 255, 0.05);
+
+  border:
+    1px solid
+    rgba(255, 244, 223, 0.07);
+}
+
+
+.stat-label {
+  color: #988579;
+
+  font-size: 11px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.07em;
+}
+
+
+.stat-value {
+  margin-top: 9px;
+
+  color: var(--cream);
+
+  font-family:
+    "Bodoni Moda",
+    serif;
+
+  font-size: 36px;
+}
+
+
+/* =====================================================
    MODAL
-========================================= */
+===================================================== */
 
 .modal-overlay {
   position: fixed;
@@ -571,10 +1267,9 @@ select {
   padding: 22px;
 
   background:
-    rgba(5, 0, 0, 0.72);
+    rgba(5, 0, 0, 0.76);
 
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 
   opacity: 0;
 
@@ -596,11 +1291,7 @@ select {
 .modal-card {
   position: relative;
 
-  width:
-    min(
-      460px,
-      100%
-    );
+  width: min(460px, 100%);
 
   max-height:
     calc(
@@ -618,8 +1309,8 @@ select {
   background:
     linear-gradient(
       145deg,
-      rgba(47, 4, 4, 0.98),
-      rgba(16, 0, 0, 0.985)
+      rgba(47, 4, 4, 0.99),
+      rgba(16, 0, 0, 0.99)
     );
 
   border:
@@ -635,14 +1326,7 @@ select {
     scale(0.97);
 
   transition:
-    transform
-    250ms
-    cubic-bezier(
-      0.22,
-      0.8,
-      0.32,
-      1
-    );
+    transform 250ms ease;
 }
 
 
@@ -651,6 +1335,15 @@ select {
   transform:
     translateY(0)
     scale(1);
+}
+
+
+.modal-card.wide-modal {
+  width:
+    min(
+      760px,
+      100%
+    );
 }
 
 
@@ -683,21 +1376,6 @@ select {
     rgba(255, 244, 223, 0.07);
 
   font-size: 24px;
-
-  line-height: 1;
-
-  transition:
-    transform 150ms ease,
-    background 150ms ease;
-}
-
-
-.modal-close:hover {
-  transform:
-    scale(1.05);
-
-  background:
-    rgba(255, 244, 223, 0.12);
 }
 
 
@@ -716,18 +1394,6 @@ select {
 
   background:
     rgba(255, 244, 223, 0.075);
-
-  border:
-    1px solid
-    rgba(255, 244, 223, 0.07);
-}
-
-
-.modal-icon svg {
-  width: 31px;
-  height: 31px;
-
-  stroke-width: 1.8;
 }
 
 
@@ -736,7 +1402,6 @@ select {
 
   font-family:
     "Bodoni Moda",
-    "Times New Roman",
     serif;
 
   font-size: 38px;
@@ -754,22 +1419,33 @@ select {
 
   color: var(--text-muted);
 
-  font-family:
-    "Manrope",
-    sans-serif;
-
   font-size: 14px;
 
   line-height: 1.55;
 }
 
 
-/* =========================================
+/* =====================================================
    FORMULARIOS
-========================================= */
+===================================================== */
 
 .form-group {
-  margin-top: 26px;
+  margin-top: 22px;
+}
+
+
+.form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+  gap: 14px;
+
+  margin-top: 22px;
 }
 
 
@@ -781,10 +1457,6 @@ select {
 
   color: #d4c1b3;
 
-  font-family:
-    "Manrope",
-    sans-serif;
-
   font-size: 12px;
 
   font-weight: 700;
@@ -794,17 +1466,17 @@ select {
 .form-control {
   width: 100%;
 
-  min-height: 52px;
+  min-height: 50px;
 
   padding:
     0
-    15px;
+    14px;
 
   border:
     1px solid
     rgba(255, 244, 223, 0.11);
 
-  border-radius: 15px;
+  border-radius: 14px;
 
   outline: none;
 
@@ -812,38 +1484,40 @@ select {
 
   background:
     rgba(255, 255, 255, 0.055);
+}
 
-  font-family:
-    "Manrope",
-    sans-serif;
 
-  font-weight: 500;
+textarea.form-control {
+  min-height: 145px;
 
-  transition:
-    background 150ms ease,
-    border-color 150ms ease,
-    box-shadow 150ms ease;
+  padding: 14px;
+
+  line-height: 1.5;
 }
 
 
 .form-control::placeholder {
-  color: #806e64;
+  color: #75645b;
 }
 
 
 .form-control:focus {
-  background:
-    rgba(255, 255, 255, 0.085);
-
   border-color:
-    rgba(255, 244, 223, 0.27);
+    rgba(255, 244, 223, 0.30);
+
+  background:
+    rgba(255, 255, 255, 0.08);
 
   box-shadow:
-    0
-    0
-    0
-    4px
-    rgba(255, 244, 223, 0.045);
+    0 0 0 4px
+    rgba(255, 244, 223, 0.04);
+}
+
+
+.form-control option {
+  color: var(--cream);
+
+  background: #220000;
 }
 
 
@@ -865,111 +1539,52 @@ select {
       #510000
     );
 
-  font-family:
-    "Manrope",
-    sans-serif;
-
   font-weight: 600;
-
-  box-shadow:
-    0 14px 28px
-    rgba(0, 0, 0, 0.30);
-
-  transition:
-    transform 150ms ease,
-    background 150ms ease,
-    box-shadow 150ms ease;
-}
-
-
-.primary-button:hover {
-  transform:
-    translateY(-2px);
-
-  background:
-    linear-gradient(
-      145deg,
-      #891212,
-      #610000
-    );
-
-  box-shadow:
-    0 18px 34px
-    rgba(0, 0, 0, 0.40);
-}
-
-
-.primary-button:active {
-  transform:
-    scale(0.985);
 }
 
 
 .secondary-button {
-  min-height: 45px;
+  min-height: 43px;
 
   padding:
     0
-    17px;
+    16px;
 
-  border-radius: 13px;
+  border-radius: 12px;
 
   color: var(--cream);
 
   background:
     rgba(255, 244, 223, 0.08);
 
-  font-family:
-    "Manrope",
-    sans-serif;
-
   font-weight: 600;
-
-  transition:
-    background
-    150ms
-    ease;
-}
-
-
-.secondary-button:hover {
-  background:
-    rgba(255, 244, 223, 0.13);
 }
 
 
 .danger-button {
-  min-height: 42px;
+  min-height: 40px;
 
   padding:
     0
-    15px;
+    14px;
 
-  border-radius: 12px;
+  border-radius: 11px;
 
   color: #ffabab;
 
   background:
     rgba(160, 0, 0, 0.16);
 
-  font-family:
-    "Manrope",
-    sans-serif;
-
   font-weight: 600;
 }
 
 
 .error-message {
-  min-height: 20px;
+  min-height: 18px;
 
-  margin-top: 11px;
+  margin-top: 10px;
 
   color: #ff9999;
-
-  font-family:
-    "Manrope",
-    sans-serif;
 
   font-size: 12px;
 
@@ -977,9 +1592,226 @@ select {
 }
 
 
-/* =========================================
+/* =====================================================
+   SELECTOR MODO PEDIDO
+===================================================== */
+
+.order-mode {
+  display: grid;
+
+  grid-template-columns:
+    1fr
+    1fr;
+
+  gap: 7px;
+
+  margin-top: 21px;
+
+  padding: 5px;
+
+  border-radius: 16px;
+
+  background:
+    rgba(255, 255, 255, 0.045);
+}
+
+
+.mode-button {
+  min-height: 43px;
+
+  border-radius: 12px;
+
+  color: #927f73;
+
+  background: transparent;
+
+  font-size: 12px;
+
+  font-weight: 650;
+}
+
+
+.mode-button.active {
+  color: var(--cream);
+
+  background:
+    rgba(255, 244, 223, 0.10);
+}
+
+
+.mode-selected {
+  margin-top: 8px;
+
+  color: #806f65;
+
+  font-size: 10px;
+
+  text-align: center;
+}
+
+
+.mode-panel {
+  margin-top: 18px;
+}
+
+
+.menu-selector-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    );
+
+  gap: 10px;
+}
+
+
+.add-menu-row {
+  display: grid;
+
+  grid-template-columns:
+    95px
+    1fr;
+
+  gap: 10px;
+
+  margin-top: 10px;
+}
+
+
+.selected-path {
+  min-height: 18px;
+
+  margin-top: 9px;
+
+  color: #99877b;
+
+  font-size: 10px;
+}
+
+
+.draft-items {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+
+  margin-top: 15px;
+}
+
+
+.draft-item {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 12px;
+
+  padding:
+    10px
+    12px;
+
+  border-radius: 11px;
+
+  background:
+    rgba(255, 255, 255, 0.045);
+
+  color: #d3c1b5;
+
+  font-size: 11px;
+}
+
+
+.remove-item {
+  color: #db8f8f;
+
+  background: transparent;
+
+  font-size: 16px;
+}
+
+
+/* =====================================================
+   DETALLE
+===================================================== */
+
+.detail-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+  gap: 10px;
+
+  margin-top: 22px;
+}
+
+
+.detail-box {
+  padding: 14px;
+
+  border-radius: 13px;
+
+  background:
+    rgba(255, 255, 255, 0.045);
+}
+
+
+.detail-box span {
+  display: block;
+
+  color: #88766c;
+
+  font-size: 10px;
+
+  text-transform: uppercase;
+}
+
+
+.detail-box strong {
+  display: block;
+
+  margin-top: 5px;
+
+  color: #dac8bc;
+
+  font-size: 13px;
+}
+
+
+.detail-content {
+  margin-top: 18px;
+
+  padding: 16px;
+
+  border-radius: 15px;
+
+  background:
+    rgba(255, 255, 255, 0.04);
+
+  color: #d2c0b4;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+
+.detail-content ul {
+  padding-left: 18px;
+}
+
+
+/* =====================================================
    ADMINISTRADOR
-========================================= */
+===================================================== */
 
 .admin-header {
   padding-right: 45px;
@@ -988,46 +1820,25 @@ select {
 }
 
 
-.admin-title-row {
-  display: flex;
-
-  justify-content: space-between;
-  align-items: center;
-
-  gap: 20px;
-
-  margin-bottom: 8px;
-}
-
-
 .admin-title-row h2 {
   color: var(--cream);
 
   font-family:
     "Bodoni Moda",
-    "Times New Roman",
     serif;
 
   font-size: 40px;
 
   font-weight: 500;
-
-  line-height: 1;
-
-  letter-spacing: -0.045em;
 }
 
 
 .admin-subtitle {
+  margin-top: 7px;
+
   color: var(--text-muted);
 
-  font-family:
-    "Manrope",
-    sans-serif;
-
   font-size: 14px;
-
-  line-height: 1.5;
 }
 
 
@@ -1071,10 +1882,6 @@ select {
 .admin-profile-name {
   color: var(--cream);
 
-  font-family:
-    "Manrope",
-    sans-serif;
-
   font-size: 15px;
 
   font-weight: 600;
@@ -1115,33 +1922,11 @@ select {
     rgba(255, 255, 255, 0.055);
 
   color: var(--cream);
-
-  font-family:
-    "Manrope",
-    sans-serif;
-
-  font-weight: 500;
 }
 
 
 .field select option {
-  color: var(--cream);
-
   background: #220000;
-}
-
-
-.field input:focus,
-.field select:focus {
-  border-color:
-    rgba(255, 244, 223, 0.27);
-
-  box-shadow:
-    0
-    0
-    0
-    3px
-    rgba(255, 244, 223, 0.04);
 }
 
 
@@ -1160,74 +1945,76 @@ select {
 .save-status {
   color: #a8cb9d;
 
-  font-family:
-    "Manrope",
-    sans-serif;
-
   font-size: 12px;
-
-  font-weight: 600;
 }
 
 
-/* =========================================
-   ACCESO CORRECTO
-========================================= */
+/* =====================================================
+   TOAST
+===================================================== */
 
-.success-icon {
-  width: 66px;
-  height: 66px;
+.toast {
+  position: fixed;
 
-  display: grid;
-  place-items: center;
+  z-index: 500;
 
-  margin-bottom: 20px;
+  left: 50%;
+  bottom: 25px;
 
-  border-radius: 50%;
+  transform:
+    translateX(-50%)
+    translateY(25px);
 
-  color: #b8dcae;
-
-  background:
-    rgba(105, 154, 91, 0.14);
-
-  font-size: 31px;
-}
-
-
-.success-role {
-  display: inline-flex;
-
-  margin-top: 17px;
+  max-width:
+    calc(
+      100vw - 30px
+    );
 
   padding:
-    8px
-    12px;
+    12px
+    18px;
 
-  border-radius: 999px;
+  border-radius: 13px;
 
-  color: #efd5c1;
+  color: var(--cream);
 
   background:
-    rgba(255, 244, 223, 0.07);
+    rgba(35, 5, 5, 0.96);
 
-  font-family:
-    "Manrope",
-    sans-serif;
+  border:
+    1px solid
+    rgba(255, 244, 223, 0.12);
+
+  box-shadow:
+    0 15px 40px
+    rgba(0, 0, 0, 0.45);
+
+  opacity: 0;
+
+  pointer-events: none;
 
   font-size: 12px;
 
-  font-weight: 600;
-
-  text-transform: capitalize;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
 }
 
 
-/* =========================================
+.toast.show {
+  opacity: 1;
+
+  transform:
+    translateX(-50%)
+    translateY(0);
+}
+
+
+/* =====================================================
    ANIMACIONES
-========================================= */
+===================================================== */
 
 @keyframes profileEnter {
-
   from {
     opacity: 0;
 
@@ -1243,12 +2030,10 @@ select {
       translateY(0)
       scale(1);
   }
-
 }
 
 
-@keyframes heroFade {
-
+@keyframes fadeUp {
   from {
     opacity: 0;
 
@@ -1262,16 +2047,32 @@ select {
     transform:
       translateY(0);
   }
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+  .stats-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        1fr
+      );
+  }
+
+
+  .menu-selector-grid {
+    grid-template-columns: 1fr;
+  }
 
 }
 
 
-/* =========================================
-   MOBILE
-========================================= */
-
-@media
-(max-width: 720px) {
+@media (max-width: 720px) {
 
   .background-glow {
     width: 220vw;
@@ -1288,85 +2089,97 @@ select {
   }
 
 
-  .hero {
-    margin-bottom: 38px;
-  }
-
-
-  .hero h1 {
-    font-size:
-      clamp(
-        42px,
-        13vw,
-        58px
-      );
-  }
-
-
   .profiles-grid {
-    grid-template-columns:
-      1fr;
+    grid-template-columns: 1fr;
   }
 
 
   .profile-card {
     min-height: 155px;
-
-    padding: 22px;
   }
 
 
-  .profile-icon {
-    width: 52px;
-    height: 52px;
-
-    margin-bottom: 27px;
-
-    border-radius: 16px;
-  }
-
-
-  .modal-card {
+  .role-app {
     padding:
-      30px
-      22px
-      24px;
+      20px
+      16px
+      40px;
+  }
+
+
+  .role-header {
+    flex-direction: column;
+
+    gap: 15px;
+  }
+
+
+  .top-right-actions {
+    width: 100%;
+
+    justify-content: flex-end;
+  }
+
+
+  .tables-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+
+  .table-card {
+    min-height: 150px;
+
+    padding: 16px;
+  }
+
+
+  .orders-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .detail-grid {
+    grid-template-columns: 1fr;
   }
 
 
   .admin-fields {
-    grid-template-columns:
-      1fr;
+    grid-template-columns: 1fr;
   }
 
 
   .admin-actions {
-    flex-direction:
-      column;
+    flex-direction: column;
 
-    align-items:
-      stretch;
+    align-items: stretch;
+  }
+
+}
+
+
+@media (max-width: 460px) {
+
+  .tables-grid {
+    grid-template-columns: 1fr;
   }
 
 
-  .secondary-button {
-    width: 100%;
+  .stats-grid {
+    grid-template-columns: 1fr;
   }
 
 
-  .admin-actions > div {
-    width: 100%;
-  }
-
-
-  #saveProfiles {
-    width: 100% !important;
-
-    margin:
-      10px
-      0
-      0
-      0 !important;
+  .order-mode {
+    grid-template-columns: 1fr;
   }
 
 }
