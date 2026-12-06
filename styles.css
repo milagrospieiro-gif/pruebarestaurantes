@@ -44,10 +44,9 @@ body {
   min-height: 100vh;
 
   font-family:
+    "Manrope",
     -apple-system,
     BlinkMacSystemFont,
-    "SF Pro Display",
-    "SF Pro Text",
     "Segoe UI",
     sans-serif;
 
@@ -123,9 +122,7 @@ select {
   display: grid;
   place-items: center;
 
-  margin:
-    0 auto
-    22px;
+  margin: 0 auto 22px;
 
   border-radius: 20px;
 
@@ -138,8 +135,13 @@ select {
       var(--wine)
     );
 
-  font-size: 29px;
-  font-weight: 800;
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+
+  font-size: 34px;
+  font-weight: 700;
 
   box-shadow:
     0 15px 30px rgba(85, 0, 0, 0.18);
@@ -149,28 +151,37 @@ select {
 .eyebrow {
   color: var(--wine);
 
-  font-size: 12px;
-  font-weight: 800;
+  font-family:
+    "Manrope",
+    sans-serif;
 
-  letter-spacing: 0.18em;
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.24em;
 
   margin-bottom: 11px;
 }
 
 
 .hero h1 {
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+
   font-size:
     clamp(
-      32px,
-      5vw,
-      53px
+      42px,
+      6vw,
+      64px
     );
 
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
 
-  line-height: 1.02;
+  line-height: 0.98;
 
-  font-weight: 760;
+  font-weight: 600;
 }
 
 
@@ -179,7 +190,15 @@ select {
 
   color: var(--text-muted);
 
+  font-family:
+    "Manrope",
+    sans-serif;
+
   font-size: 17px;
+
+  font-weight: 400;
+
+  letter-spacing: -0.01em;
 }
 
 
@@ -212,7 +231,6 @@ select {
   padding: 28px;
 
   display: flex;
-
   flex-direction: column;
 
   justify-content: space-between;
@@ -231,7 +249,6 @@ select {
     rgba(255, 255, 255, 0.72);
 
   backdrop-filter: blur(22px);
-
   -webkit-backdrop-filter: blur(22px);
 
   box-shadow: var(--shadow);
@@ -306,10 +323,14 @@ select {
 .profile-name {
   display: block;
 
-  font-size: 24px;
-  font-weight: 720;
+  font-family:
+    "Manrope",
+    sans-serif;
 
-  letter-spacing: -0.03em;
+  font-size: 24px;
+  font-weight: 650;
+
+  letter-spacing: -0.035em;
 
   margin-bottom: 5px;
 }
@@ -318,7 +339,15 @@ select {
 .profile-role {
   color: var(--text-muted);
 
+  font-family:
+    "Manrope",
+    sans-serif;
+
   font-size: 14px;
+
+  font-weight: 500;
+
+  letter-spacing: 0;
 
   text-transform: capitalize;
 }
@@ -369,8 +398,15 @@ select {
 
   background: transparent;
 
+  font-family:
+    "Manrope",
+    sans-serif;
+
   font-size: 14px;
+
   font-weight: 600;
+
+  letter-spacing: -0.015em;
 
   transition:
     background 160ms ease,
@@ -408,7 +444,6 @@ select {
     rgba(23, 0, 0, 0.27);
 
   backdrop-filter: blur(12px);
-
   -webkit-backdrop-filter: blur(12px);
 
   opacity: 0;
@@ -550,11 +585,18 @@ select {
 
 
 .modal-title {
-  font-size: 28px;
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
 
-  letter-spacing: -0.035em;
+  font-size: 34px;
 
-  font-weight: 750;
+  letter-spacing: -0.025em;
+
+  font-weight: 600;
+
+  line-height: 1;
 }
 
 
@@ -611,6 +653,12 @@ select {
   background:
     rgba(255, 255, 255, 0.82);
 
+  font-family:
+    "Manrope",
+    sans-serif;
+
+  font-weight: 500;
+
   transition:
     border-color 150ms ease,
     box-shadow 150ms ease,
@@ -648,7 +696,13 @@ select {
       var(--wine)
     );
 
-  font-weight: 720;
+  font-family:
+    "Manrope",
+    sans-serif;
+
+  font-weight: 600;
+
+  letter-spacing: -0.015em;
 
   box-shadow:
     0 12px 24px
@@ -686,7 +740,13 @@ select {
   background:
     rgba(85, 0, 0, 0.07);
 
-  font-weight: 700;
+  font-family:
+    "Manrope",
+    sans-serif;
+
+  font-weight: 600;
+
+  letter-spacing: -0.015em;
 }
 
 
@@ -702,7 +762,13 @@ select {
   background:
     rgba(180, 0, 0, 0.07);
 
-  font-weight: 650;
+  font-family:
+    "Manrope",
+    sans-serif;
+
+  font-weight: 600;
+
+  letter-spacing: -0.015em;
 }
 
 
@@ -743,9 +809,16 @@ select {
 
 
 .admin-title-row h2 {
-  font-size: 28px;
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
 
-  letter-spacing: -0.035em;
+  font-size: 36px;
+
+  font-weight: 600;
+
+  letter-spacing: -0.025em;
 }
 
 
@@ -796,7 +869,7 @@ select {
 .admin-profile-name {
   font-size: 16px;
 
-  font-weight: 750;
+  font-weight: 650;
 }
 
 
@@ -831,6 +904,12 @@ select {
   background: #fff;
 
   color: var(--dark);
+
+  font-family:
+    "Manrope",
+    sans-serif;
+
+  font-weight: 500;
 }
 
 
@@ -862,7 +941,8 @@ select {
   color: #61745b;
 
   font-size: 13px;
-  font-weight: 650;
+
+  font-weight: 600;
 }
 
 
@@ -906,7 +986,7 @@ select {
 
   font-size: 13px;
 
-  font-weight: 700;
+  font-weight: 600;
 
   text-transform: capitalize;
 }
