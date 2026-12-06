@@ -1,9 +1,13 @@
-const STORAGE_KEY = "restaurant_profiles_v1";
+const STORAGE_KEY =
+  "restaurant_profiles_v1";
 
-const ADMIN_PASSWORD = "123456";
+
+const ADMIN_PASSWORD =
+  "123456";
 
 
 const defaultProfiles = [
+
   {
     id: "mozo",
     name: "Mozo",
@@ -24,29 +28,49 @@ const defaultProfiles = [
     role: "cocina",
     password: "1234"
   }
+
 ];
 
 
 const profilesContainer =
-  document.getElementById("profiles");
+  document.getElementById(
+    "profiles"
+  );
+
 
 const adminButton =
-  document.getElementById("adminButton");
+  document.getElementById(
+    "adminButton"
+  );
+
 
 const modalOverlay =
-  document.getElementById("modalOverlay");
+  document.getElementById(
+    "modalOverlay"
+  );
+
 
 const modalCard =
-  document.getElementById("modalCard");
+  document.getElementById(
+    "modalCard"
+  );
+
 
 const modalContent =
-  document.getElementById("modalContent");
+  document.getElementById(
+    "modalContent"
+  );
+
 
 const closeModalButton =
-  document.getElementById("closeModal");
+  document.getElementById(
+    "closeModal"
+  );
 
 
-let profiles = loadProfiles();
+let profiles =
+  loadProfiles();
+
 
 
 /* =========================================
@@ -56,17 +80,24 @@ let profiles = loadProfiles();
 function loadProfiles() {
 
   const saved =
-    localStorage.getItem(STORAGE_KEY);
+    localStorage.getItem(
+      STORAGE_KEY
+    );
 
 
   if (!saved) {
 
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify(defaultProfiles)
+      JSON.stringify(
+        defaultProfiles
+      )
     );
 
-    return structuredClone(defaultProfiles);
+
+    return structuredClone(
+      defaultProfiles
+    );
 
   }
 
@@ -75,28 +106,37 @@ function loadProfiles() {
 
     return JSON.parse(saved);
 
-  } catch (error) {
+  }
+
+  catch (error) {
 
     console.error(
       "Error leyendo perfiles:",
       error
     );
 
-    return structuredClone(defaultProfiles);
+
+    return structuredClone(
+      defaultProfiles
+    );
 
   }
 
 }
 
 
+
 function saveProfiles() {
 
   localStorage.setItem(
     STORAGE_KEY,
-    JSON.stringify(profiles)
+    JSON.stringify(
+      profiles
+    )
   );
 
 }
+
 
 
 /* =========================================
@@ -106,13 +146,34 @@ function saveProfiles() {
 function escapeHTML(value) {
 
   return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
+
+    .replaceAll(
+      "&",
+      "&amp;"
+    )
+
+    .replaceAll(
+      "<",
+      "&lt;"
+    )
+
+    .replaceAll(
+      ">",
+      "&gt;"
+    )
+
+    .replaceAll(
+      '"',
+      "&quot;"
+    )
+
+    .replaceAll(
+      "'",
+      "&#039;"
+    );
 
 }
+
 
 
 function generateId() {
@@ -126,6 +187,7 @@ function generateId() {
 
   }
 
+
   return (
     "profile-" +
     Date.now() +
@@ -138,17 +200,29 @@ function generateId() {
 }
 
 
+
 function roleLabel(role) {
 
   const roles = {
+
     mozo: "Mozo",
-    encargado: "Encargado",
-    cocina: "Cocina"
+
+    encargado:
+      "Encargado",
+
+    cocina:
+      "Cocina"
+
   };
 
-  return roles[role] || role;
+
+  return (
+    roles[role] ||
+    role
+  );
 
 }
+
 
 
 /* =========================================
@@ -157,7 +231,10 @@ function roleLabel(role) {
 
 function profileIcon(role) {
 
-  if (role === "cocina") {
+
+  if (
+    role === "cocina"
+  ) {
 
     return `
       <svg
@@ -167,29 +244,62 @@ function profileIcon(role) {
         stroke-linecap="round"
         stroke-linejoin="round"
       >
-        <path d="M6 13.5h12"></path>
-        <path d="M8 13.5V20"></path>
-        <path d="M16 13.5V20"></path>
-        <path d="M5 20h14"></path>
+
+        <path
+          d="M6 13.5h12"
+        ></path>
+
+        <path
+          d="M8 13.5V20"
+        ></path>
+
+        <path
+          d="M16 13.5V20"
+        ></path>
+
+        <path
+          d="M5 20h14"
+        ></path>
 
         <path
           d="
-          M7.5 13.5
-          C5.5 13.5 4 12 4 10
-          C4 8.3 5.1 6.9 6.7 6.5
-          C7 4.5 8.8 3 11 3
-          C13 3 14.6 4.1 15.3 5.8
-          C17.9 5.6 20 7.5 20 10
-          C20 12 18.5 13.5 16.5 13.5
+            M7.5 13.5
+            C5.5 13.5
+            4 12
+            4 10
+
+            C4 8.3
+            5.1 6.9
+            6.7 6.5
+
+            C7 4.5
+            8.8 3
+            11 3
+
+            C13 3
+            14.6 4.1
+            15.3 5.8
+
+            C17.9 5.6
+            20 7.5
+            20 10
+
+            C20 12
+            18.5 13.5
+            16.5 13.5
           "
         ></path>
+
       </svg>
     `;
 
   }
 
 
-  if (role === "encargado") {
+
+  if (
+    role === "encargado"
+  ) {
 
     return `
       <svg
@@ -199,6 +309,7 @@ function profileIcon(role) {
         stroke-linecap="round"
         stroke-linejoin="round"
       >
+
         <circle
           cx="12"
           cy="8"
@@ -207,23 +318,30 @@ function profileIcon(role) {
 
         <path
           d="
-          M5.5 20
-          C5.5 16.5 8.4 14 12 14
-          C15.6 14 18.5 16.5 18.5 20
+            M5.5 20
+            C5.5 16.5
+            8.4 14
+            12 14
+
+            C15.6 14
+            18.5 16.5
+            18.5 20
           "
         ></path>
 
         <path
           d="
-          M18 6
-          L19.2 7.2
-          L21.5 5
+            M18 6
+            L19.2 7.2
+            L21.5 5
           "
         ></path>
+
       </svg>
     `;
 
   }
+
 
 
   return `
@@ -234,6 +352,7 @@ function profileIcon(role) {
       stroke-linecap="round"
       stroke-linejoin="round"
     >
+
       <circle
         cx="12"
         cy="8"
@@ -242,18 +361,30 @@ function profileIcon(role) {
 
       <path
         d="
-        M5.5 20
-        C5.5 16.5 8.4 14 12 14
-        C15.6 14 18.5 16.5 18.5 20
+          M5.5 20
+          C5.5 16.5
+          8.4 14
+          12 14
+
+          C15.6 14
+          18.5 16.5
+          18.5 20
         "
       ></path>
 
-      <path d="M19 11h3"></path>
-      <path d="M20.5 9.5v3"></path>
+      <path
+        d="M19 11h3"
+      ></path>
+
+      <path
+        d="M20.5 9.5v3"
+      ></path>
+
     </svg>
   `;
 
 }
+
 
 
 /* =========================================
@@ -262,20 +393,30 @@ function profileIcon(role) {
 
 function renderProfiles() {
 
-  profilesContainer.innerHTML = "";
+  profilesContainer.innerHTML =
+    "";
 
 
   profiles.forEach(
-    (profile, index) => {
+    (
+      profile,
+      index
+    ) => {
+
 
       const button =
-        document.createElement("button");
+        document.createElement(
+          "button"
+        );
 
 
-      button.type = "button";
+      button.type =
+        "button";
+
 
       button.className =
         "profile-card";
+
 
       button.style.setProperty(
         "--delay",
@@ -284,31 +425,55 @@ function renderProfiles() {
 
 
       button.innerHTML = `
-        <div class="profile-icon">
-          ${profileIcon(profile.role)}
+
+        <div
+          class="profile-icon"
+        >
+          ${profileIcon(
+            profile.role
+          )}
         </div>
+
 
         <div>
-          <span class="profile-name">
-            ${escapeHTML(profile.name)}
-          </span>
 
-          <span class="profile-role">
+          <span
+            class="profile-name"
+          >
             ${escapeHTML(
-              roleLabel(profile.role)
+              profile.name
             )}
           </span>
+
+
+          <span
+            class="profile-role"
+          >
+            ${escapeHTML(
+              roleLabel(
+                profile.role
+              )
+            )}
+          </span>
+
         </div>
 
-        <span class="profile-arrow">
+
+        <span
+          class="profile-arrow"
+        >
           →
         </span>
+
       `;
 
 
       button.addEventListener(
         "click",
-        () => openProfileLogin(profile.id)
+        () =>
+          openProfileLogin(
+            profile.id
+          )
       );
 
 
@@ -317,9 +482,11 @@ function renderProfiles() {
       );
 
     }
+
   );
 
 }
+
 
 
 /* =========================================
@@ -331,7 +498,9 @@ function openModal({
   admin = false
 }) {
 
-  modalContent.innerHTML = content;
+
+  modalContent.innerHTML =
+    content;
 
 
   if (admin) {
@@ -340,7 +509,9 @@ function openModal({
       "admin-modal"
     );
 
-  } else {
+  }
+
+  else {
 
     modalCard.classList.remove(
       "admin-modal"
@@ -362,6 +533,7 @@ function openModal({
 }
 
 
+
 function closeModal() {
 
   modalOverlay.classList.remove(
@@ -377,44 +549,75 @@ function closeModal() {
 }
 
 
+
 /* =========================================
-   LOGIN DE PERFIL
+   LOGIN PERFIL
 ========================================= */
 
-function openProfileLogin(profileId) {
+function openProfileLogin(
+  profileId
+) {
+
 
   const profile =
     profiles.find(
       item =>
-        item.id === profileId
+        item.id ===
+        profileId
     );
 
 
-  if (!profile) return;
+  if (!profile) {
+
+    return;
+
+  }
 
 
   openModal({
+
     content: `
-      <div class="modal-icon">
-        ${profileIcon(profile.role)}
+
+      <div
+        class="modal-icon"
+      >
+        ${profileIcon(
+          profile.role
+        )}
       </div>
 
-      <h2 class="modal-title">
-        ${escapeHTML(profile.name)}
+
+      <h2
+        class="modal-title"
+      >
+        ${escapeHTML(
+          profile.name
+        )}
       </h2>
 
-      <p class="modal-description">
-        Ingresá la contraseña del perfil
-        para continuar.
+
+      <p
+        class="modal-description"
+      >
+        Ingresá la contraseña
+        del perfil para continuar.
       </p>
 
-      <form id="profileLoginForm">
 
-        <div class="form-group">
+      <form
+        id="profileLoginForm"
+      >
 
-          <label for="profilePassword">
+        <div
+          class="form-group"
+        >
+
+          <label
+            for="profilePassword"
+          >
             Contraseña
           </label>
+
 
           <input
             id="profilePassword"
@@ -422,8 +625,8 @@ function openProfileLogin(profileId) {
             type="password"
             autocomplete="current-password"
             placeholder="Ingresá tu contraseña"
-            autofocus
           >
+
 
           <div
             id="profileError"
@@ -431,6 +634,7 @@ function openProfileLogin(profileId) {
           ></div>
 
         </div>
+
 
         <button
           class="primary-button"
@@ -440,8 +644,11 @@ function openProfileLogin(profileId) {
         </button>
 
       </form>
+
     `
+
   });
+
 
 
   const form =
@@ -463,7 +670,8 @@ function openProfileLogin(profileId) {
 
 
   setTimeout(
-    () => passwordInput.focus(),
+    () =>
+      passwordInput.focus(),
     150
   );
 
@@ -471,6 +679,7 @@ function openProfileLogin(profileId) {
   form.addEventListener(
     "submit",
     event => {
+
 
       event.preventDefault();
 
@@ -483,46 +692,74 @@ function openProfileLogin(profileId) {
         error.textContent =
           "Contraseña incorrecta.";
 
+
         passwordInput.select();
+
 
         return;
 
       }
 
 
-      showProfileSuccess(profile);
+      showProfileSuccess(
+        profile
+      );
 
     }
+
   );
 
 }
+
 
 
 /* =========================================
    ACCESO CORRECTO
 ========================================= */
 
-function showProfileSuccess(profile) {
+function showProfileSuccess(
+  profile
+) {
+
 
   openModal({
+
     content: `
-      <div class="success-icon">
+
+      <div
+        class="success-icon"
+      >
         ✓
       </div>
 
-      <h2 class="modal-title">
-        Hola, ${escapeHTML(profile.name)}
+
+      <h2
+        class="modal-title"
+      >
+        Hola,
+        ${escapeHTML(
+          profile.name
+        )}
       </h2>
 
-      <p class="modal-description">
+
+      <p
+        class="modal-description"
+      >
         El acceso fue correcto.
       </p>
 
-      <span class="success-role">
+
+      <span
+        class="success-role"
+      >
         ${escapeHTML(
-          roleLabel(profile.role)
+          roleLabel(
+            profile.role
+          )
         )}
       </span>
+
 
       <button
         id="continueProfile"
@@ -531,8 +768,11 @@ function showProfileSuccess(profile) {
       >
         Continuar
       </button>
+
     `
+
   });
+
 
 
   document
@@ -543,6 +783,15 @@ function showProfileSuccess(profile) {
       "click",
       () => {
 
+        /*
+          Después vamos a
+          conectar acá:
+
+          MOZO
+          COCINA
+          ENCARGADO
+        */
+
         closeModal();
 
       }
@@ -551,15 +800,21 @@ function showProfileSuccess(profile) {
 }
 
 
+
 /* =========================================
-   LOGIN ADMINISTRADOR
+   LOGIN ADMIN
 ========================================= */
 
 function openAdminLogin() {
 
+
   openModal({
+
     content: `
-      <div class="modal-icon">
+
+      <div
+        class="modal-icon"
+      >
 
         <svg
           viewBox="0 0 24 24"
@@ -577,12 +832,20 @@ function openAdminLogin() {
             rx="2"
           ></rect>
 
+
           <path
             d="
-            M8 10V7
-            C8 4.8 9.8 3 12 3
-            C14.2 3 16 4.8 16 7
-            V10
+              M8 10V7
+
+              C8 4.8
+              9.8 3
+              12 3
+
+              C14.2 3
+              16 4.8
+              16 7
+
+              V10
             "
           ></path>
 
@@ -590,21 +853,36 @@ function openAdminLogin() {
 
       </div>
 
-      <h2 class="modal-title">
+
+      <h2
+        class="modal-title"
+      >
         Administración
       </h2>
 
-      <p class="modal-description">
-        Ingresá la contraseña de administrador.
+
+      <p
+        class="modal-description"
+      >
+        Ingresá la contraseña
+        de administrador.
       </p>
 
-      <form id="adminLoginForm">
 
-        <div class="form-group">
+      <form
+        id="adminLoginForm"
+      >
 
-          <label for="adminPassword">
+        <div
+          class="form-group"
+        >
+
+          <label
+            for="adminPassword"
+          >
             Contraseña
           </label>
+
 
           <input
             id="adminPassword"
@@ -614,12 +892,14 @@ function openAdminLogin() {
             autocomplete="current-password"
           >
 
+
           <div
             id="adminError"
             class="error-message"
           ></div>
 
         </div>
+
 
         <button
           type="submit"
@@ -629,8 +909,11 @@ function openAdminLogin() {
         </button>
 
       </form>
+
     `
+
   });
+
 
 
   const form =
@@ -652,7 +935,8 @@ function openAdminLogin() {
 
 
   setTimeout(
-    () => password.focus(),
+    () =>
+      password.focus(),
     150
   );
 
@@ -660,6 +944,7 @@ function openAdminLogin() {
   form.addEventListener(
     "submit",
     event => {
+
 
       event.preventDefault();
 
@@ -672,7 +957,9 @@ function openAdminLogin() {
         error.textContent =
           "Contraseña incorrecta.";
 
+
         password.select();
+
 
         return;
 
@@ -682,47 +969,62 @@ function openAdminLogin() {
       openAdminPanel();
 
     }
+
   );
 
 }
 
 
+
 /* =========================================
-   PANEL ADMINISTRADOR
+   PANEL ADMIN
 ========================================= */
 
 function openAdminPanel() {
 
+
   const profilesHTML =
     profiles
+
       .map(
         profile =>
-          adminProfileTemplate(profile)
+          adminProfileTemplate(
+            profile
+          )
       )
+
       .join("");
 
 
   openModal({
+
     admin: true,
 
+
     content: `
+
       <section>
 
-        <div class="admin-header">
+        <div
+          class="admin-header"
+        >
 
-          <div class="admin-title-row">
+          <div
+            class="admin-title-row"
+          >
 
-            <div>
-              <h2>
-                Gestión de perfiles
-              </h2>
-            </div>
+            <h2>
+              Gestión de perfiles
+            </h2>
 
           </div>
 
-          <p class="admin-subtitle">
-            Administrá los usuarios y
-            permisos del restaurante.
+
+          <p
+            class="admin-subtitle"
+          >
+            Administrá los usuarios
+            y permisos del restaurante.
           </p>
 
         </div>
@@ -736,7 +1038,9 @@ function openAdminPanel() {
         </div>
 
 
-        <div class="admin-actions">
+        <div
+          class="admin-actions"
+        >
 
           <button
             id="addProfile"
@@ -748,30 +1052,35 @@ function openAdminPanel() {
 
 
           <div>
+
             <span
               id="saveStatus"
               class="save-status"
             ></span>
 
+
             <button
               id="saveProfiles"
               class="primary-button"
+              type="button"
               style="
                 width:auto;
                 padding:0 25px;
                 margin-top:0;
                 margin-left:12px;
               "
-              type="button"
             >
               Guardar cambios
             </button>
+
           </div>
 
         </div>
 
       </section>
+
     `
+
   });
 
 
@@ -780,23 +1089,37 @@ function openAdminPanel() {
 }
 
 
+
 /* =========================================
-   TEMPLATE PERFIL ADMIN
+   PERFIL ADMIN TEMPLATE
 ========================================= */
 
-function adminProfileTemplate(profile) {
+function adminProfileTemplate(
+  profile
+) {
+
 
   return `
+
     <article
       class="admin-profile"
-      data-profile-id="${escapeHTML(profile.id)}"
+      data-profile-id="${escapeHTML(
+        profile.id
+      )}"
     >
 
-      <div class="admin-profile-header">
+      <div
+        class="admin-profile-header"
+      >
 
-        <span class="admin-profile-name">
-          ${escapeHTML(profile.name)}
+        <span
+          class="admin-profile-name"
+        >
+          ${escapeHTML(
+            profile.name
+          )}
         </span>
+
 
         <button
           class="danger-button delete-profile"
@@ -808,59 +1131,76 @@ function adminProfileTemplate(profile) {
       </div>
 
 
-      <div class="admin-fields">
+      <div
+        class="admin-fields"
+      >
 
-        <div class="field">
+        <div
+          class="field"
+        >
 
           <label>
             Nombre
           </label>
 
+
           <input
             class="profile-name-input"
             type="text"
-            value="${escapeHTML(profile.name)}"
+            value="${escapeHTML(
+              profile.name
+            )}"
           >
 
         </div>
 
 
-        <div class="field">
+        <div
+          class="field"
+        >
 
           <label>
             Perfil
           </label>
 
-          <select class="profile-role-input">
+
+          <select
+            class="profile-role-input"
+          >
 
             <option
               value="mozo"
               ${
-                profile.role === "mozo"
-                ? "selected"
-                : ""
+                profile.role ===
+                "mozo"
+                  ? "selected"
+                  : ""
               }
             >
               Mozo
             </option>
 
+
             <option
               value="encargado"
               ${
-                profile.role === "encargado"
-                ? "selected"
-                : ""
+                profile.role ===
+                "encargado"
+                  ? "selected"
+                  : ""
               }
             >
               Encargado
             </option>
 
+
             <option
               value="cocina"
               ${
-                profile.role === "cocina"
-                ? "selected"
-                : ""
+                profile.role ===
+                "cocina"
+                  ? "selected"
+                  : ""
               }
             >
               Cocina
@@ -871,16 +1211,21 @@ function adminProfileTemplate(profile) {
         </div>
 
 
-        <div class="field">
+        <div
+          class="field"
+        >
 
           <label>
             Contraseña
           </label>
 
+
           <input
             class="profile-password-input"
             type="text"
-            value="${escapeHTML(profile.password)}"
+            value="${escapeHTML(
+              profile.password
+            )}"
           >
 
         </div>
@@ -888,16 +1233,19 @@ function adminProfileTemplate(profile) {
       </div>
 
     </article>
+
   `;
 
 }
 
 
+
 /* =========================================
-   EVENTOS DEL ADMIN
+   EVENTOS ADMIN
 ========================================= */
 
 function bindAdminEvents() {
+
 
   const addButton =
     document.getElementById(
@@ -928,18 +1276,24 @@ function bindAdminEvents() {
 }
 
 
+
 function bindDeleteButtons() {
 
+
   document
+
     .querySelectorAll(
       ".delete-profile"
     )
+
     .forEach(
       button => {
+
 
         button.addEventListener(
           "click",
           event => {
+
 
             const profileCard =
               event.target.closest(
@@ -947,7 +1301,13 @@ function bindDeleteButtons() {
               );
 
 
-            if (!profileCard) return;
+            if (
+              !profileCard
+            ) {
+
+              return;
+
+            }
 
 
             const id =
@@ -962,7 +1322,13 @@ function bindDeleteButtons() {
               );
 
 
-            if (!profile) return;
+            if (
+              !profile
+            ) {
+
+              return;
+
+            }
 
 
             const confirmed =
@@ -971,7 +1337,13 @@ function bindDeleteButtons() {
               );
 
 
-            if (!confirmed) return;
+            if (
+              !confirmed
+            ) {
+
+              return;
+
+            }
 
 
             profiles =
@@ -988,12 +1360,15 @@ function bindDeleteButtons() {
             openAdminPanel();
 
           }
+
         );
 
       }
+
     );
 
 }
+
 
 
 /* =========================================
@@ -1002,23 +1377,32 @@ function bindDeleteButtons() {
 
 function createProfile() {
 
-  saveAdminChanges(false);
+
+  saveAdminChanges(
+    false
+  );
 
 
   const newProfile = {
 
     id: generateId(),
 
-    name: "Nuevo perfil",
+    name:
+      "Nuevo perfil",
 
-    role: "mozo",
+    role:
+      "mozo",
 
-    password: "1234"
+    password:
+      "1234"
 
   };
 
 
-  profiles.push(newProfile);
+  profiles.push(
+    newProfile
+  );
+
 
   saveProfiles();
 
@@ -1029,6 +1413,7 @@ function createProfile() {
 
   setTimeout(
     () => {
+
 
       const cards =
         document.querySelectorAll(
@@ -1042,11 +1427,19 @@ function createProfile() {
         ];
 
 
-      if (lastCard) {
+      if (
+        lastCard
+      ) {
+
 
         lastCard.scrollIntoView({
-          behavior: "smooth",
-          block: "center"
+
+          behavior:
+            "smooth",
+
+          block:
+            "center"
+
         });
 
 
@@ -1056,7 +1449,9 @@ function createProfile() {
           );
 
 
-        if (input) {
+        if (
+          input
+        ) {
 
           input.focus();
 
@@ -1067,19 +1462,23 @@ function createProfile() {
       }
 
     },
+
     100
+
   );
 
 }
 
 
+
 /* =========================================
-   GUARDAR EDICIÓN
+   GUARDAR CAMBIOS
 ========================================= */
 
 function saveAdminChanges(
   showFeedback = true
 ) {
+
 
   const profileCards =
     document.querySelectorAll(
@@ -1087,39 +1486,50 @@ function saveAdminChanges(
     );
 
 
-  const updatedProfiles = [];
+  const updatedProfiles =
+    [];
 
 
   profileCards.forEach(
     card => {
 
+
       const id =
-        card.dataset.profileId;
+        card.dataset
+          .profileId;
 
 
       const name =
         card
+
           .querySelector(
             ".profile-name-input"
           )
+
           .value
+
           .trim();
 
 
       const role =
         card
+
           .querySelector(
             ".profile-role-input"
           )
+
           .value;
 
 
       const password =
         card
+
           .querySelector(
             ".profile-password-input"
           )
+
           .value
+
           .trim();
 
 
@@ -1140,10 +1550,12 @@ function saveAdminChanges(
       });
 
     }
+
   );
 
 
-  profiles = updatedProfiles;
+  profiles =
+    updatedProfiles;
 
 
   saveProfiles();
@@ -1151,7 +1563,10 @@ function saveAdminChanges(
   renderProfiles();
 
 
-  if (showFeedback) {
+  if (
+    showFeedback
+  ) {
+
 
     const status =
       document.getElementById(
@@ -1159,7 +1574,10 @@ function saveAdminChanges(
       );
 
 
-    if (status) {
+    if (
+      status
+    ) {
+
 
       status.textContent =
         "Cambios guardados ✓";
@@ -1168,9 +1586,11 @@ function saveAdminChanges(
       setTimeout(
         () => {
 
-          status.textContent = "";
+          status.textContent =
+            "";
 
         },
+
         2000
       );
 
@@ -1179,6 +1599,7 @@ function saveAdminChanges(
   }
 
 }
+
 
 
 /* =========================================
@@ -1201,6 +1622,7 @@ modalOverlay.addEventListener(
   "click",
   event => {
 
+
     if (
       event.target ===
       modalOverlay
@@ -1211,12 +1633,14 @@ modalOverlay.addEventListener(
     }
 
   }
+
 );
 
 
 document.addEventListener(
   "keydown",
   event => {
+
 
     if (
       event.key ===
@@ -1228,7 +1652,9 @@ document.addEventListener(
     }
 
   }
+
 );
+
 
 
 /* =========================================
