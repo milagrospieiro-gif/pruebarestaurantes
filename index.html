@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#170000"
+  >
+
+  <title>Restaurante</title>
+
+  <link
+    rel="stylesheet"
+    href="styles.css"
+  >
+</head>
+
+<body>
+
+  <main class="app-shell">
+
+    <section class="hero">
+      <div class="brand-mark">
+        R
+      </div>
+
+      <p class="eyebrow">
+        RESTAURANTE
+      </p>
+
+      <h1>¿Quién está ingresando?</h1>
+
+      <p class="subtitle">
+        Seleccioná tu perfil para continuar.
+      </p>
+    </section>
+
+
+    <section
+      id="profiles"
+      class="profiles-grid"
+    ></section>
+
+
+    <footer class="app-footer">
+      <button
+        id="adminButton"
+        class="admin-link"
+        type="button"
+      >
+        Gestión de administrador
+      </button>
+    </footer>
+
+  </main>
+
+
+  <!-- MODAL GENERAL -->
+  <div
+    id="modalOverlay"
+    class="modal-overlay"
+    aria-hidden="true"
+  >
+
+    <div
+      id="modalCard"
+      class="modal-card"
+      role="dialog"
+      aria-modal="true"
+    >
+
+      <button
+        id="closeModal"
+        class="modal-close"
+        type="button"
+        aria-label="Cerrar"
+      >
+        ×
+      </button>
+
+      <div id="modalContent"></div>
+
+    </div>
+
+  </div>
+
+
+  <script src="app.js"></script>
+
+</body>
+</html>
